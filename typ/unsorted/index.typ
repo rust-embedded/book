@@ -1,6 +1,7 @@
 #import "../config.typ": *
 
-#h1((en: [Unsorted topics],
+#h1((
+  en: [Unsorted topics],
   de: [Unsortierte Themen],
   ja: [未分類のトピック],
   ru: [Разные темы],

@@ -1,6 +1,7 @@
 #import "../config.typ": *
 
-#h1((en: [Static Guarantees],
+#h1((
+  en: [Static Guarantees],
   de: [Statische Garantien],
   ja: [静的な保証],
   ru: [Статические гарантии],
@@ -9,7 +10,7 @@
 
 #let ln_send = link("https://doc.rust-lang.org/core/marker/trait.Send.html")[`Send`]
 #let ln_sync = link("https://doc.rust-lang.org/core/marker/trait.Sync.html")[`Sync`]
-#tr((
+#tr(
 en: [
   Rust's type system prevents data races at compile time
   (see #ln_send and #ln_sync traits).
@@ -37,9 +38,9 @@ ru: [
 ],
 zh: [
   Rust的类型系统可以在编译时防止数据竞争(看#ln_send;和#ln_sync;特性(traits))。也可以在编译时使用类型系统来完成一些检查工作；减少某些例子中对运行时检查的需要。
-]))
+])
 
-#tr((
+#tr(
 en: [
   When applied to embedded programs these _static checks_ can be
   used, for example, to enforce that configuration of I/O interfaces is
@@ -69,9 +70,9 @@ ru: [
 ],
 zh: [
   当应用到嵌入式程序时，这些_静态检查_能被用来，比如，强制按需配置I/O接口。例如，可以设计一个初始化串行接口的API，这个API只有在配置好接口需要的管脚后才可以被正确地使用。
-]))
+])
 
-#tr((
+#tr(
 en: [
   One can also statically check that operations, like setting a pin low,
   can only be performed on correctly configured peripherals. For example,
@@ -100,9 +101,9 @@ ru: [
 ],
 zh: [
   也可以静态检查,是否是在正确配置了的外设上执行的操作，像是拉低一个管脚这种操作。比如尝试修改一个被配置成浮空输入模式的管脚的输出状态时，会触发一个编译时错误。
-]))
+])
 
-#tr((
+#tr(
 en: [
   And, as seen in the previous chapter, the concept of ownership can be
   applied to peripherals to ensure that only certain parts of a program
@@ -132,4 +133,4 @@ ru: [
 ],
 zh: [
   并且，像是在前面章节看到的，所有权的概念能被应用到外设上确保一个程序只有某些部分可以修改一个外设。与将这个外设当做全局可变的状态相比，_访问控制_(assess control)使得软件更容易推理。
-]))
+])

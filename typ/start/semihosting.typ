@@ -1,13 +1,14 @@
 #import "../config.typ": *
 
-#h1((en: [Semihosting],
+#h1((
+  en: [Semihosting],
   de: [Semihosting],
   ja: [セミホスティング],
   ru: [Semihosting],
   zh: [半主机模式],
-), offset: whole)
+))
 
-#tr((
+#tr(
 en: [
   Semihosting is a mechanism that lets embedded devices do I/O on the host
   and is mainly used to log messages to the host console. Semihosting
@@ -44,10 +45,10 @@ ru: [
 ],
 zh: [
   半主机模式是一种可以让嵌入式设备在主机上进行I/O操作的的机制，主要被用来记录信息到主机控制台上。半主机模式需要一个debug会话，除此之外几乎没有其它要求了，因此它非常易于使用。缺点是它非常慢：每个写操作需要几毫秒的时间，其取决于你的硬件调试器(e.g.~ST-LINK)。
-]))
+])
 
 #let ln_sh = link("https://crates.io/crates/cortex-m-semihosting")[`cortex-m-semihosting`]
-#tr((
+#tr(
 en: [
   The #ln_sh crate provides an API to do semihosting
   operations on Cortex-M devices.
@@ -70,7 +71,7 @@ ru: [
 zh: [
   #ln_sh crate 提供了一个API去在Cortex-M设备上执行半主机操作。下面的程序是"Hello,
   world!"的半主机版本。
-]))
+])
 
 ```rust
 #![no_main]
@@ -89,7 +90,7 @@ fn main() -> ! {
 }
 ```
 
-#tr((
+#tr(
 en: [
   If you run this program on hardware you'll see the "Hello, world!"
   message within the OpenOCD logs.
@@ -109,7 +110,7 @@ ru: [
 zh: [
   如果你在硬件上运行这个程序，你将会在OpenOCD的logs中看到"Hello,
   world!"信息。
-]))
+])
 
 ```text
 $ openocd
@@ -118,7 +119,7 @@ Hello, world!
 (..)
 ```
 
-#tr((
+#tr(
 en: [
   You do need to enable semihosting in OpenOCD from GDB first:
 ],
@@ -133,14 +134,14 @@ ru: [
 ],
 zh: [
   你首先需要从GDB使能OpenOCD中的半主机模式。
-]))
+])
 
 ```console
 (gdb) monitor arm semihosting enable
 semihosting is enabled
 ```
 
-#tr((
+#tr(
 en: [
   QEMU understands semihosting operations so the above program will also
   work with `qemu-system-arm` without having to start a debug session.
@@ -170,21 +171,21 @@ ru: [
 ],
 zh: [
   QEMU理解半主机操作，因此上面的程序不需要启动一个debug会话，也能在`qemu-system-arm`中工作。注意你需要传递`-semihosting-config`标志给QEMU去使能支持半主机模式；这些标识已经被包括在模板的`.cargo/config.toml`文件中了。
-]))
+])
 
 #raw(block: true, lang: "text",
-"$ # " + ts((
+"$ # " + ts(
     en: "this program will block the terminal",
     de: "Dieses Programm wird das Terminal blockieren.",
     ja: "このプログラムは端末をブロックします",
     ru: "эта программа заблокирует терминал",
-  )) + "
+  ) + "
 $ cargo run
      Running `qemu-system-arm (..)
 Hello, world!
 ")
 
-#tr((
+#tr(
 en: [
   There's also an `exit` semihosting operation that can be used to
   terminate the QEMU process. Important: do *not* use `debug::exit`
@@ -212,7 +213,7 @@ ru: [
 ],
 zh: [
   `exit`半主机操作也能被用于终止QEMU进程。重要：*不要*在硬件上使用`debug::exit`；这个函数会关闭你的OpenOCD对话，这样你就不能执行其它的程序调试操作了，除了重启它。
-]))
+])
 
 ```rust
 #![no_main]
@@ -245,7 +246,7 @@ $ echo $?
 1
 ```
 
-#tr((
+#tr(
 en: [
   One last tip: you can set the panicking behavior to
   `exit(EXIT_FAILURE)`. This will let you write `no_std` run-pass tests
@@ -270,9 +271,9 @@ zh: [
   最后一个提示：你可以将运行时恐慌(panicking)的行为设置成
   `exit(EXIT_FAILURE)`。这会允许你编写可以在QEMU上运行通过的 `no_std`
   测试。
-]))
+])
 
-#tr((
+#tr(
 en: [
   For convenience, the `panic-semihosting` crate has an "exit" feature
   that when enabled invokes `exit(EXIT_FAILURE)` after logging the panic
@@ -296,7 +297,7 @@ zh: [
   为了方便，`panic-semihosting` crate有一个 "exit"
   特性。当它使能的时候，在主机stderr上打印恐慌(painc)信息后会调用
   `exit(EXIT_FAILURE)` 。
-]))
+])
 
 ```rust
 #![no_main]
@@ -328,7 +329,7 @@ $ echo $?
 1
 ```
 
-#tr((
+#tr(
 en: [
   *NOTE*: To enable this feature on `panic-semihosting`, edit your
   `Cargo.toml` dependencies section where `panic-semihosting` is specified
@@ -347,14 +348,14 @@ ru: [
 zh: [
   *注意*:
   为了在`panic-semihosting`上使能这个特性，编辑你的`Cargo.toml`依赖，`panic-semihosting`改写成:
-]))
+])
 
 ```toml
 panic-semihosting = { version = "VERSION", features = ["exit"] }
 ```
 
 #let ln_spec_defs = link("https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html")[`specifying dependencies`]
-#tr((
+#tr(
 en: [
   where `VERSION` is the version desired. For more information on
   dependencies features check the
@@ -374,4 +375,4 @@ ru: [
 zh: [
   `VERSION`是想要的版本。关于依赖features的更多信息查看Cargo
   book的#ln_spec_defs;部分。
-]))
+])

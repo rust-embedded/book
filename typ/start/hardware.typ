@@ -1,6 +1,7 @@
 #import "../config.typ": *
 
-#h1((en: [Hardware],
+#h1((
+  en: [Hardware],
   de: [Hardware],
   ja: [ハードウェア],
   ru: [Оборудование],
@@ -8,7 +9,7 @@
 ))
 <getting-started-hardware>
 
-#tr((
+#tr(
 en: [
   By now you should be somewhat familiar with the tooling and the
   development process. In this section we'll switch to real hardware; the
@@ -30,17 +31,17 @@ ru: [
 ],
 zh: [
   现在你应该有点熟悉工具和开发过程了。在这部分我们将切换到真正的硬件上；步骤非常相似。让我们深入下去。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Know your hardware],
   de: [Kennen Sie Ihre Hardware],
   ja: [ハードウェアを知る],
   ru: [Знакомство с вашим оборудованием],
   zh: [认识你的硬件]
-))
+)
 
-#tr((
+#tr(
 en: [
   Before we begin you need to identify some characteristics of the target
   device as these will be used to configure the project:
@@ -89,9 +90,9 @@ zh: [
   - ARM 内核包括一个FPU吗?Cortex-M4#[*F*]和Cortex-M7#[*F*]有。
   - 目标设备有多少Flash和RAM？比如 256KiB的Flash和32KiB的RAM。
   - Flash和RAM映射在地址空间的什么位置?比如 RAM通常位于 `0x2000_0000` 地址处。
-]))
+])
 
-#tr((
+#tr(
 en: [
   You can find this information in the data sheet or the reference manual
   of your device.
@@ -109,9 +110,9 @@ ru: [
 ],
 zh: [
   你可以在你的设备的数据手册和参考手册上找到这些信息。
-]))
+])
 
-#tr((
+#tr(
 en: [
   In this section we'll be using our reference hardware, the
   STM32F3DISCOVERY. This board contains an STM32F303VCT6 microcontroller.
@@ -151,17 +152,17 @@ zh: [
   - 一个Cortex-M4F核心，它包含一个单精度FPU。
   - 位于 0x0800_0000 地址的256KiB的Flash。
   - 位于 0x2000_0000 地址的40KiB的RAM。(这里还有其它的RAM区域，但是为了方便起见，我们将忽略它)。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Configuring],
   de: [Konfigurieren],
   ja: [設定],
   ru: [Настройка],
   zh: [配置],
-))
+)
 
-#tr((
+#tr(
 en: [
   We'll start from scratch with a fresh template instance. Refer to the
   #link(<getting-started-qemu>)[previous section on QEMU] for a refresher on how to do this without `cargo-generate`.
@@ -181,7 +182,7 @@ ru: [
 ],
 zh: [
   我们将使用一个新的模板实例从零开始。对于新手，请参考#link(<getting-started-qemu>)[先前的QEMU]章节，了解如何在没有`cargo-generate`的情况下完成配置。
-]))
+])
 
 ```text
 $ cargo generate --git https://github.com/rust-embedded/cortex-m-quickstart
@@ -192,7 +193,7 @@ $ cargo generate --git https://github.com/rust-embedded/cortex-m-quickstart
 $ cd app
 ```
 
-#tr((
+#tr(
 en: [
   Step number one is to set a default compilation target in `.cargo/config.toml`.
 ],
@@ -209,39 +210,42 @@ ru: [
 ],
 zh: [
   第一步是在`.cargo/config.toml`中设置一个默认编译目标。
-]))
+])
 
 ```console
 tail -n5 .cargo/config.toml
 ```
 
-#let _and_ = ts((
+#let _and_ = ts(
   en: " and ",
   ja: "および",
   ru: " и ",
-), default: " and ")
-#let _no_ = ts((
+  default: " and "
+)
+#let _no_ = ts(
   en: "no",
   ru: "без",
-), default: "no")
-#let _with_ = ts((
+  default: "no"
+)
+#let _with_ = ts(
   en: "with",
   ru: "с",
-), default: "with")
+  default: "with"
+)
 #raw(block: true, lang: "toml",
-"# " + ts((
+"# " + ts(
     en: "Pick ONE of these compilation targets",
     de: "Waehlen Sie EINES von diesen Kompilierungszielen aus",
     ja: "以下のコンパイルターゲットから1つを選びます",
     ru: "Выберите ОДНУ из этих целевых платформ",
-  )) + "
+  ) + "
 # target = \"thumbv6m-none-eabi\"    # Cortex-M0"+_and_+"Cortex-M0+
 # target = \"thumbv7m-none-eabi\"    # Cortex-M3
 # target = \"thumbv7em-none-eabi\"   # Cortex-M4"+_and_+"Cortex-M7 ("+_no_+" FPU)
 target = \"thumbv7em-none-eabihf\" # Cortex-M4F"+_and_+"Cortex-M7F ("+_with_+" FPU)
 ")
 
-#tr((
+#tr(
 en: [
   We'll use `thumbv7em-none-eabihf` as that covers the Cortex-M4F core.
 ],
@@ -257,11 +261,11 @@ ru: [
 ],
 zh: [
   我们将使用 `thumbv7em-none-eabihf`，因为它包括了Cortex-M4F内核． 
-]))
+])
 
 #quote(block: true, [
 #let cmd = `rustup target add thumbv7em-none-eabihf`
-#tr((
+#tr(
 en: [
   *NOTE*: As you may remember from the previous chapter, we have to
   install all targets and this is a new one. So don't forget to run the
@@ -280,10 +284,10 @@ ru: [
 zh: [
   *注意*：你可能还记得先前的章节，我们必须要安装所有的目标平台，这个平台是一个新的．
   所以，不要忘了为这个平台运行安装步骤 #cmd ．
-]))
+])
 ])
 
-#tr((
+#tr(
 en: [
   The second step is to enter the memory region information into the `memory.x` file.
 ],
@@ -298,26 +302,26 @@ ru: [
 ],
 zh: [
   第二步是将存储区域信息(memory region information)输入`memory.x`。
-]))
+])
 
 #raw(block: true, lang: "text",
 "$ cat memory.x
-/* " + ts((
+/* " + ts(
     en: "Linker script for the STM32F303VCT6",
     ru: "Скрипт компоновщика для STM32F303VCT6",
-  )) + " */
+  ) + " */
 MEMORY
 {
-  /* " + ts((
+  /* " + ts(
     en: "NOTE 1 K = 1 KiBi = 1024 bytes",
     ru: "ЗАМЕЧАНИЕ: 1 K = 1 KiBi = 1024 байта",
-  )) + " */
+  ) + " */
   FLASH : ORIGIN = 0x08000000, LENGTH = 256K
   RAM : ORIGIN = 0x20000000, LENGTH = 40K
 }
 ")
 
-#quote(block: true, tr((
+#quote(block: true, tr(
 en: [
   *NOTE*: If you for some reason changed the `memory.x` file after
   you had made the first build of a specific build target, then do
@@ -338,9 +342,9 @@ ru: [
 ],
 zh: [
   *注意*：如果你因为某些理由，在对某个编译目标首次编译后，改变了`memory.x`文件，需要在`cargo build`之前执行`cargo clean`。因为`cargo build`可能不会跟踪`memory.x`的更新。
-])))
+]))
 
-#tr((
+#tr(
 en: [
   We'll start with the hello example again, but first we have to make a
   small change.
@@ -355,9 +359,9 @@ ru: [
 ],
 zh: [
   我们将再次使用hello示例作为开始，但是首先我们必须做一个小改变。
-]))
+])
 
-#tr((
+#tr(
 en: [
   In `examples/hello.rs`, make sure the `debug::exit()` call is commented
   out or removed. It is used only for running in QEMU.
@@ -376,14 +380,14 @@ ru: [
 ],
 zh: [
   在`examples/hello.rs`中，确保`debug::exit()`调用被注释掉了或者移除掉了。它只能用于在QEMU中运行的情况。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#[entry]
 fn main() -> ! {
     hprintln!(\"Hello, world!\").unwrap();
 
-    // " + ts((
+    // " + ts(
         en: "exit QEMU
     // NOTE do not run this on hardware; it can corrupt OpenOCD state
     // debug::exit(debug::EXIT_SUCCESS);",
@@ -399,13 +403,13 @@ fn main() -> ! {
     // debug::exit(debug::EXIT_SUCCESS);",
         zh: "退出 QEMU
     // 注意 不要在硬件上运行这个；它会打破OpenOCD的状态",
-      )) + "
+      ) + "
 
     loop {}
 }
 ")
 
-#tr((
+#tr(
 en: [
   You can now cross compile programs using `cargo build` and inspect the
   binaries using `cargo-binutils` as you did before. The `cortex-m-rt`
@@ -435,22 +439,22 @@ ru: [
 zh: [
   你可以像你之前做的一样，使用`cargo build`检查编译程序，使用`cargo-binutils`观察二进制项。`cortex-m-rt`库可以处理所有让芯片运行起来所需的魔法，几乎所有的Cortex-M
   CPUs都按同样的方式启动。
-]))
+])
 
 ```console
 cargo build --example hello
 ```
 
-= #tr((
+= #tr(
   en: [Debugging],
   de: [Fehlerbehebung (Debugging)],
   ja: [デバッグ],
   ru: [Отладка],
   zh: [调试],
-))
+)
 
 #let url_dn = "https://github.com/rust-embedded/debugonomicon"
-#tr((
+#tr(
 en: [
   Debugging will look a bit different. In fact, the first steps can look
   different depending on the target device. In this section we'll show the
@@ -482,9 +486,9 @@ ru: [
 ],
 zh: [
   调试会看起来有点不一样。事实上，取决于不同的目标设备，第一步可能看起来不一样。在这个章节里，我们将展示，调试一个在STM32F3DISCOVERY上运行的程序，所需要的步骤。这作为一个参考。关于调试有关的设备特定的信息，可以看#link(url_dn)[the Debugonomicon]。
-]))
+])
 
-#tr((
+#tr(
 en: [
   As before we'll do remote debugging and the client will be a GDB
   process. This time, however, the server will be OpenOCD.
@@ -503,9 +507,9 @@ ru: [
 ],
 zh: [
   像之前一样，我们将进行远程调试，客户端将是一个GDB进程。不同的是，OpenOCD将是服务器。
-]))
+])
 
-#tr((
+#tr(
 en: [
   As done during the #link(<verify-installation>)[verify] section
   connect the discovery board to your laptop / PC and check that the
@@ -528,9 +532,9 @@ ru: [
 ],
 zh: [
   像是在#link(<verify-installation>)[安装验证]中做的那样，把你的笔记本/个人电脑和discovery开发板连接起来，检查ST-LINK的短路帽是否被安装了。
-]))
+])
 
-#tr((
+#tr(
 en: [
   On a terminal run `openocd` to connect to the ST-LINK on the discovery
   board. Run this command from the root of the template; `openocd` will
@@ -559,14 +563,14 @@ zh: [
   在一个终端上运行 `openocd` 连接到你的开发板上的 ST-LINK
   。从模板的根目录运行这个命令；`openocd` 将会选择 `openocd.cfg`
   文件，它指出了所使用的接口文件(interface file)和目标文件(target file)。
-]))
+])
 
 ```console
 cat openocd.cfg
 ```
 
 #raw(block: true, lang: "text",
-"# " + ts((
+"# " + ts(
     en: "Sample OpenOCD configuration for the STM32F3DISCOVERY development board
 
 # Depending on the hardware revision you got you'll have to pick ONE of these
@@ -592,21 +596,21 @@ cat openocd.cfg
 # В любой момент времени должна быть раскомментирована только одна строка source.
 
 # Ревизия C (более новая)",
-  )) + "
+  ) + "
 source [find interface/stlink.cfg]
 
-# " + ts((
+# " + ts(
     en: "Revision A and B (older revisions)",
     de: "Revision A and B (aeltere Revisionen)",
     ja: "リビジョンAとB（古いリビジョン）",
     ru: "Ревизии A и B (более старые)",
-  )) + "
+  ) + "
 # source [find interface/stlink-v2.cfg]
 
 source [find target/stm32f3x.cfg]
 ")
 
-#quote(block: true, tr((
+#quote(block: true, tr(
 en: [
   *NOTE*: If you found out that you have an older revision of the
   discovery board during the #link(<verify-installation>)[verify]
@@ -636,7 +640,7 @@ zh: [
   如果你在#link(<verify-installation>)[安装验证]章节中，发现你的discovery开发板是一个更旧的版本，那么你应该修改你的
   `openocd.cfg` 文件，注释掉 `interface/stlink.cfg`，让它去使用
   `interface/stlink-v2.cfg` 。
-])))
+]))
 
 ```text
 $ openocd
@@ -658,7 +662,7 @@ Info : Target voltage: 2.913879
 Info : stm32f3x.cpu: hardware has 6 breakpoints, 4 watchpoints
 ```
 
-#tr((
+#tr(
 en: [
   On another terminal run GDB, also from the root of the template.
 ],
@@ -671,13 +675,13 @@ ja: [
 ],
 ru: [
   В другом терминале запустите GDB, тоже из корня шаблона.
-]))
+])
 
 ```text
 gdb-multiarch -q target/thumbv7em-none-eabihf/debug/examples/hello
 ```
 
-#tr((
+#tr(
 en: [
   *NOTE*: like before you might need another version of gdb instead
   of `gdb-multiarch` depending on which one you installed in the
@@ -698,9 +702,9 @@ ru: [
 zh: [
   *注意*:
   像之前一样，你可能需要另一个版本的gdb而不是`gdb-multiarch`，取决于你在之前的章节安装了什么工具。这也可能使用的是`arm-none-eabi-gdb`或者只是`gdb`
-]))
+])
 
-#tr((
+#tr(
 en: [
   Next connect GDB to OpenOCD, which is waiting for a TCP connection on port 3333.
 ],
@@ -715,7 +719,7 @@ ru: [
 ],
 zh: [
   接下来把GDB连接到OpenOCD，它正在等待一个在端口3333上的TCP链接。
-]))
+])
 
 ```console
 (gdb) target remote :3333
@@ -723,7 +727,7 @@ Remote debugging using :3333
 0x00000000 in ?? ()
 ```
 
-#tr((
+#tr(
 en: [
   Now proceed to _flash_ (load) the program onto the microcontroller
   using the `load` command.
@@ -740,7 +744,7 @@ ru: [
 ],
 zh: [
   接下来使用`load`命令，继续 _flash_(加载) 程序到微控制器上。
-]))
+])
 
 ```console
 (gdb) load
@@ -751,7 +755,7 @@ Start address 0x08000400, load size 7468
 Transfer rate: 13 KB/sec, 2489 bytes/write.
 ```
 
-#tr((
+#tr(
 en: [
   The program is now loaded. This program uses semihosting so before we do
   any semihosting call we have to tell OpenOCD to enable semihosting. You
@@ -777,14 +781,14 @@ ru: [
 zh: [
   程序现在被加载了。这个程序使用半主机模式，因此在我们调用半主机模式之前，我们必须告诉OpenOCD使能半主机。你可以使用
   `monitor` 命令，发送命令给OpenOCD 。
-]))
+])
 
 ```console
 (gdb) monitor arm semihosting enable
 semihosting is enabled
 ```
 
-#quote(block: true, tr((
+#quote(block: true, tr(
 en: [
   You can see all the OpenOCD commands by invoking the `monitor help` command.
 ],
@@ -800,9 +804,9 @@ ru: [
 ],
 zh: [
   通过调用 `monitor help` 命令，你能看到所有的OpenOCD命令。
-])))
+]))
 
-#tr((
+#tr(
 en: [
   Like before we can skip all the way to `main` using a breakpoint and the
   `continue` command.
@@ -821,7 +825,7 @@ ru: [
 zh: [
   像我们之前一样，使用一个断点和 `continue` 命令我们可以跳过所有的步骤到
   `main` 。
-]))
+])
 
 ```console
 (gdb) break main
@@ -835,7 +839,7 @@ Breakpoint 1, hello::__cortex_m_rt_main_trampoline () at examples/hello.rs:11
 11      #[entry]
 ```
 
-#quote(block: true, tr((
+#quote(block: true, tr(
 en: [
   *NOTE* If GDB blocks the terminal instead of hitting the
   breakpoint after you issue the `continue` command above, you might want
@@ -859,9 +863,9 @@ zh: [
   *注意*
   如果在你使用了上面的`continue`命令后，GDB阻塞住了终端而不是停在了断点处，你可能需要检查下`memory.x`文件中的存储分区的信息，对于你的设备来说是否被正确的设置了起始位置*和*大小
 。
-])))
+]))
 
-#tr((
+#tr(
 en: [
   Step into the main function with `step`.
 ],
@@ -873,7 +877,7 @@ ru: [
 ],
 zh: [
   使用`step`步进main函数里。
-]))
+])
 
 ```console
 (gdb) step
@@ -882,7 +886,7 @@ hello::__cortex_m_rt_main () at examples/hello.rs:13
 13          hprintln!("Hello, world!").unwrap();
 ```
 
-#tr((
+#tr(
 en: [
   After advancing the program with `next` you should see "Hello, world!"
   printed on the OpenOCD console, among other stuff.
@@ -903,7 +907,7 @@ ru: [
 zh: [
   在使用了`next`让函数继续执行之后，你应该看到 "Hello, world!"
   被打印到了OpenOCD控制台上。
-]))
+])
 
 ```console
 $ openocd
@@ -918,7 +922,7 @@ Info : halted: PC: 0x080004b8
 Info : halted: PC: 0x080004bc
 ```
 
-#tr((
+#tr(
 en: [
   The message is only displayed once as the program is about to enter the
   infinite loop defined in line 19: `loop {}`
@@ -933,9 +937,9 @@ ru: [
 ],
 zh: [
   消息只打印一次，然后进入定义在19行的无限循环中: `loop {}`
-]))
+])
 
-#tr((
+#tr(
 en: [
   You can now exit GDB using the `quit` command.
 ],
@@ -947,7 +951,7 @@ ru: [
 ],
 zh: [
   使用 `quit` 命令，你现在可以退出 GDB 了。
-]))
+])
 
 ```console
 (gdb) quit
@@ -958,7 +962,7 @@ A debugging session is active.
 Quit anyway? (y or n)
 ```
 
-#tr((
+#tr(
 en: [
   Debugging now requires a few more steps so we have packed all those
   steps into a single GDB script named `openocd.gdb`. The file was created
@@ -980,7 +984,7 @@ zh: [
   现在调试比之前多了点步骤，因此我们要把所有步骤打包进一个名为
   `openocd.gdb` 的GDB脚本中。这个文件在 `cargo generate`
   步骤中被生成，因此不需要任何修改了。让我们看一下:
-]))
+])
 
 ```console
 cat openocd.gdb
@@ -989,16 +993,16 @@ cat openocd.gdb
 #raw(block: true, lang: "text",
 "target extended-remote :3333
 
-# " + ts((
+# " + ts(
     en: "print demangled symbols",
     ru: "выводить демангленные (demangled) символы",
-  )) + "
+  ) + "
 set print asm-demangle on
 
-# " + ts((
+# " + ts(
     en: "detect unhandled exceptions, hard faults and panics",
     ru: "обнаруживать необработанные исключения, hard fault'ы и паники",
-  )) + "
+  ) + "
 break DefaultHandler
 break HardFault
 break rust_begin_unwind
@@ -1007,15 +1011,15 @@ monitor arm semihosting enable
 
 load
 
-# " + ts((
+# " + ts(
     en: "start the process but immediately halt the processor",
     ru: "запустить процесс, но сразу остановить процессор",
-  )) + "
+  ) + "
 stepi
 ")
 
 #let cmd_gdb_hello = `<gdb> -x openocd.gdb target/thumbv7em-none-eabihf/debug/examples/hello`
-#tr((
+#tr(
 en: [
   Now running #cmd_gdb_hello
   will immediately connect GDB to OpenOCD, enable semihosting, load the
@@ -1038,9 +1042,9 @@ ru: [
 zh: [
   现在运行 #cmd_gdb_hello
   将会立即把GDB和OpenOCD连接起来，使能半主机，加载程序和启动进程。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Alternatively, you can turn `<gdb> -x openocd.gdb` into a custom runner
   to make `cargo run` build a program _and_ start a GDB session. This
@@ -1066,7 +1070,7 @@ zh: [
   另外，你能将 `<gdb> -x openocd.gdb` 放进一个自定义的 runner 中，使
   `cargo run` 能编译程序并启动一个GDB会话。这个 runner 在
   `.cargo/config.toml` 中，但是它被注释掉了。
-]))
+])
 
 ```console
 head -n10 .cargo/config.toml
@@ -1074,17 +1078,17 @@ head -n10 .cargo/config.toml
 
 #raw(block: true, lang: "toml",
 "[target.thumbv7m-none-eabi]
-# " + ts((
+# " + ts(
     en: "uncomment this to make `cargo run` execute programs on QEMU",
     de: "Dies auskommentieren, damit `cargo run` Programme auf QEMU ausfuehrt.",
     ja: "ここのコメントアウトを外すと、`cargo run`はQEMUでプログラムを実行します",
     ru: "раскомментируйте, чтобы `cargo run` запускал программы на QEMU",
     zh: "uncomment this to make `cargo run` execute programs on QEMU",
-  )) + "
+  ) + "
 # runner = \"qemu-system-arm -cpu cortex-m3 -machine lm3s6965evb -nographic -semihosting-config enable=on,target=native -kernel\"
 
 [target.'cfg(all(target_arch = \"arm\", target_os = \"none\"))']
-# " + ts((
+# " + ts(
     en: "uncomment ONE of these three option to make `cargo run` start a GDB session
 # which option to pick depends on your system",
     de: "Heben Sie die Auskommentierung einer dieser drei Optionen auf, damit 
@@ -1096,7 +1100,7 @@ head -n10 .cargo/config.toml
 # выбор зависит от вашей системы",
     zh: "uncomment ONE of these three option to make `cargo run` start a GDB session
 # which option to pick depends on your system",
-  )) + "
+  ) + "
 runner = \"arm-none-eabi-gdb -x openocd.gdb\"
 # runner = \"gdb-multiarch -x openocd.gdb\"
 # runner = \"gdb -x openocd.gdb\"

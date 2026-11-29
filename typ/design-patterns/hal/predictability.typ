@@ -1,21 +1,22 @@
 #import "../../config.typ": *
 
-#h1((en: [Predictability],
+#h1((
+  en: [Predictability],
   de: [Vorhersehbarkeit],
   ru: [Предсказуемость],
   zh: [可预见性],
-), offset: whole*2)
+))
 <hal-predictability>
 
-= #tr((
+= #tr(
   en: [Constructors are used instead of extension traits],
   de: [Anstelle von Extension Traits werden Konstruktoren verwendet],
   ru: [Конструкторы используются вместо extension-трейтов],
   zh: [使用构造函数而不是扩展traits],
-)) (C-CTOR)
+) (C-CTOR)
 <c-ctor>
 
-#tr((
+#tr(
 en: [
   All peripherals to which the HAL adds functionality should be wrapped in
   a new type, even if no additional fields are required for that
@@ -33,9 +34,9 @@ ru: [
 ],
 zh: [
   所有由HAL添加功能的外设应该被封装进一个新类型，即使该功能不需要额外的字段。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Extension traits implemented for the raw peripheral should be avoided.
 ],
@@ -48,18 +49,18 @@ ru: [
 ],
 zh: [
   应该避免为基本外设扩展traits。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Methods are decorated with `#[inline]` where appropriate],
   de: [Methoden werden dort, wo es angebracht ist, mit `#[inline]`
   versehen],
   ru: [Методы помечаются `#[inline]` там, где это уместно],
   zh: [方法在适当的地方用`#[inline]`修饰],
-)) (C-INLINE)
+) (C-INLINE)
 <c-inline>
 
-#tr((
+#tr(
 en: [
   The Rust compiler does not by default perform full inlining across crate
   boundaries. As embedded applications are sensitive to unexpected code
@@ -108,4 +109,4 @@ zh: [
   - 所有的"小"函数应该被标记`#[inline]`。什么是"小"是主观的，但是通常所有有可能被编译成一位数的指令序列(single-digit
   instruction sequences)都可以被视为"小"。
   - 非常有可能把一个常量数值作为参数的函数应该被标记为`#[inline]`。这让编译器在编译时就可以进行计算甚至是复杂的初始化逻辑，前提是函数输入是已知的。
-]))
+])

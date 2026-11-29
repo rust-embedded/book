@@ -1,14 +1,15 @@
 #import "../config.typ": *
 
-#h1((en: [Panicking],
+#h1((
+  en: [Panicking],
   de: [In Panik geraten],
   ja: [パニック],
   ru: [Паника],
   zh: [运行时恐慌(Panicking)],
-), offset: whole)
+))
 <getting-started-panicking>
 
-#tr((
+#tr(
 en: [
   Panicking is a core part of the Rust language. Built-in operations like
   indexing are runtime checked for memory safety. When out of bounds
@@ -32,9 +33,9 @@ ru: [
 ],
 zh: [
   运行时恐慌是Rust语言的一个核心部分。像是索引这样的内建的操作为了存储安全性是运行时检查的。当尝试越界索引时，这会导致运行时恐慌(panic)。
-]))
+])
 
-#tr((
+#tr(
 en: [
   In the standard library panicking has a defined behavior: it unwinds the
   stack of the panicking thread, unless the user opted for aborting the
@@ -57,10 +58,10 @@ ru: [
 ],
 zh: [
   在标准库中，运行时恐慌的行为被定义成：展开(unwinds)恐慌的线程的栈，除非用户自己选择在恐慌时终止程序。
-]))
+])
 
 #let ln_info = link("https://doc.rust-lang.org/core/panic/struct.PanicInfo.html")[`PanicInfo`]
-#tr((
+#tr(
 en: [
   In programs without standard library, however, the panicking behavior is
   left undefined. A behavior can be chosen by declaring a
@@ -96,13 +97,13 @@ zh: [
 
   这个函数在一个程序的依赖图中必须只出现一次，且必须有这样的签名:
   `fn(&PanicInfo) -> !`，`PanicInfo`是一个包含关于发生运行时恐慌的位置信息的结构体。
-]))
+])
 
 #let ln_abort = link("https://crates.io/crates/panic-abort")[`panic-abort`]
 #let ln_halt = link("https://crates.io/crates/panic-halt")[`panic-halt`]
 #let ln_itm = link("https://crates.io/crates/panic-itm")[`panic-itm`]
 #let ln_sh = link("https://crates.io/crates/panic-semihosting")[`panic-semihosting`]
-#tr((
+#tr(
 en: [
   Given that embedded systems range from user facing to safety critical
   (cannot crash) there's no one size fits all panicking behavior but there
@@ -164,11 +165,10 @@ zh: [
     运行时恐慌的信息会被ITM记录，ITM是一个ARM Cortex-M的特殊的外设。
   - #ln_sh.
     使用半主机技术，运行时恐慌的信息被记录到主机上。
-
-]))
+])
 
 #let ln_handler = link("https://crates.io/keywords/panic-handler")[`panic-handler`]
-#tr((
+#tr(
 en: [
   You may be able to find even more crates searching for the
   #ln_handler keyword on crates.io.
@@ -187,9 +187,9 @@ ru: [
 zh: [
   在crates.io上搜索
   #ln_handler，你甚至可以找到更多的crates。
-]))
+])
 
-#tr((
+#tr(
 en: [
   A program can pick one of these behaviors simply by linking to the
   corresponding crate. The fact that the panicking behavior is expressed
@@ -220,37 +220,37 @@ ru: [
 ],
 zh: [
   仅仅通过链接到相关的crate中，一个程序就可以简单地从这些行为中选择一个运行时恐慌行为。将运行时恐慌的行为作为一行代码放进一个应用的源码中，不仅仅是因为可以作为文档使用，而且能根据编译配置改变运行时恐慌的行为。比如:
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#![no_main]
 #![no_std]
 
-// " + ts((
+// " + ts(
     en: "dev profile: easier to debug panics; can put a breakpoint on `rust_begin_unwind`",
     de: "dev-Profil: einfacheres Debuggen von Panics; man kann einen Breakpoint bei 
 // `rust_begin_unwind` setzen.",
     ja: "開発プロファイル：パニックのデバッグを容易にします。`rust_begin_unwind`にブレイクポイントを置くことを可能にします。",
     ru: "профиль dev: удобнее отлаживать паники; можно поставить точку останова на `rust_begin_unwind`",
     zh: "dev配置: 更容易调试运行时恐慌; 可以在 `rust_begin_unwind` 上放一个断点"
-  )) + "
+  ) + "
 #[cfg(debug_assertions)]
 use panic_halt as _;
 
-// " + ts((
+// " + ts(
     en: "release profile: minimize the binary size of the application",
     de: "Release-Profil: Minimierung der Binaergroesse der Anwendung",
     ja: "リリースプロファイル：アプリケーションのバイナリサイズを最小化します。",
     ru: "профиль release: минимизировать размер бинарного файла приложения",
     zh: "release配置: 最小化应用的二进制文件的大小",
-  )) + "
+  ) + "
 #[cfg(not(debug_assertions))]
 use panic_abort as _;
 
 // ..
 ")
 
-#tr((
+#tr(
 en: [
   In this example the crate links to the `panic-halt` crate when built
   with the dev profile (`cargo build`), but links to the `panic-abort`
@@ -277,10 +277,10 @@ zh: [
   `panic-halt`
   crate上，但是当使用release配置编译时(`cargo build --release`)，crate链接到`panic-abort`
   crate上。
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   The `use panic_abort as _;` form of the `use` statement is used to
   ensure the `panic_abort` panic handler is included in our final
@@ -323,18 +323,18 @@ zh: [
   `extern crate panic_abort`，这是Rust
   2018之前的版本使用的更旧的写法，现在应该只被用于 "sysroot" crates
   (与Rust一起发布的crates)，比如 `proc_macro`，`alloc`，`std` 和 `test` 。
-]))
+])
 ]
 
-= #tr((
+= #tr(
   en: [An example],
   de: [Ein Beispiel],
   ja: [例],
   ru: [Пример],
   zh: [一个例子],
-))
+)
 
-#tr((
+#tr(
 en: [
   Here's an example that tries to index an array beyond its length. The
   operation results in a panic.
@@ -352,7 +352,7 @@ ru: [
 ],
 zh: [
   这里有一个尝试越界访问数组的例子。操作的结果导致了一个运行时恐慌(panic)。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#![no_main]
@@ -366,19 +366,19 @@ use cortex_m_rt::entry;
 fn main() -> ! {
     let xs = [0, 1, 2];
     let i = xs.len();
-    let _y = xs[i]; // " + ts((
+    let _y = xs[i]; // " + ts(
                         en: "out of bounds access",
                         de: "Zugriff ausserhalb der zulaessigen Grenzen",
                         ja: "範囲外アクセス",
                         ru: "доступ за границами",
                         zh: "out of bounds access"
-                      )) + "
+                      ) + "
 
     loop {}
 }
 ")
 
-#tr((
+#tr(
 en: [
   This example chose the `panic-semihosting` behavior which prints the
   panic message to the host console using semihosting.
@@ -397,7 +397,7 @@ ru: [
 ],
 zh: [
   这个例子选择了`panic-semihosting`行为，运行时恐慌的信息会被打印至使用了半主机模式的主机控制台上。
-]))
+])
 
 ```text
 $ cargo run
@@ -405,7 +405,7 @@ $ cargo run
 panicked at 'index out of bounds: the len is 3 but the index is 4', src/main.rs:12:13
 ```
 
-#tr((
+#tr(
 en: [
   You can try changing the behavior to `panic-halt` and confirm that no
   message is printed in that case.
@@ -423,4 +423,4 @@ ru: [
 ],
 zh: [
   你可以尝试将行为改成`panic-halt`，确保在这个案例里没有信息被打印。
-]))
+])

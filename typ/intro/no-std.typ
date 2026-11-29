@@ -1,15 +1,16 @@
 #import "../config.typ": *
 
-#h1((en: [A `no_std` Rust Environment],
+#h1((
+  en: [A `no_std` Rust Environment],
   de: [Eine `no_std`-Rust-Umgebung],
   ja: [Rustの`no_std`環境],
   ru: [Среда `no_std` в Rust],
   zh: [一个 `no_std` Rust环境],
-), offset: whole)
+))
 
 #let ln_st72325 = link("https://www.st.com/resource/en/datasheet/st72325j6.pdf")[ST72325xx]
 #let ln_rpi = link("https://en.wikipedia.org/wiki/Raspberry_Pi#Specifications")[Modell B 3+]
-#tr((
+#tr(
 en: [
   The term Embedded Programming is used for a wide range of different
   classes of programming. Ranging from programming 8-Bit MCUs (like the
@@ -50,9 +51,9 @@ ru: [
 zh: [
   嵌入式编程这个词被广泛用于许多不同的编程场景中。小到RAM和ROM只有KB的8位机(像是#ln_st72325)，大到一个具有32/64位4核Cortex-A53和1GB
   RAM的系统，比如树莓派(#ln_rpi)。当编写代码时，取决于你的目标环境和用例，将会有不同的限制和局限。
-]))
+])
 
-#tr((
+#tr(
 en: [
   There are two general Embedded Programming classifications:
 ],
@@ -67,18 +68,18 @@ ru: [
 ],
 zh: [
   通常嵌入式编程有两类:
-]))
+])
 
-= #tr((
+= #tr(
   en: [Hosted Environments],
   de: [Hosted Environments],
   ja: [ホストされた環境],
   ru: [Hosted-среды],
   zh: [主机环境下],
-))
+)
 
 #let ln_posix = "https://en.wikipedia.org/wiki/POSIX"
-#tr((
+#tr(
 en: [
   These kinds of environments are close to a normal PC environment. What
   this means is that you are provided with a System Interface
@@ -107,7 +108,7 @@ de: [
 ],
 ja: [
   この分類の環境は、普通のPCの環境に近いです。
-  これの意味するところは、#link("https://en.wikipedia.org/wiki/POSIX")[POSIX]のようなシステムインタフェースが提供されている、ということです。システムインタフェースは、ファイルシステムやネットワーク、メモリ管理、スレッドといった多様なシステムとやりとりするための基本要素を提供します。
+  これの意味するところは、#link(ln_posix)[POSIX]のようなシステムインタフェースが提供されている、ということです。システムインタフェースは、ファイルシステムやネットワーク、メモリ管理、スレッドといった多様なシステムとやりとりするための基本要素を提供します。
   通常、標準ライブラリは、その機能を実装するために、これらの基本要素に依存します。
   また、sysrootや、RAM/ROM利用の制限、そしておそらく特別なハードウェアやIOがあるかもしれません。
   全体としては、特殊な用途のPC環境でコーディングをするようなものです。
@@ -125,18 +126,18 @@ ru: [
 ],
 zh: [
   这类环境与一个常见的PC环境类似。意味着向你提供了一个系统接口#link(ln_posix)[比如 POSIX]，使你能和不同的系统进行交互，比如文件系统，网络，内存管理，进程，等等。标准库相应地依赖这些接口去实现了它们的功能。可能有某种sysroot并限制了对RAM/ROM的使用，可能还有一些特别的硬件或者I/O。总之感觉像是在专用的PC环境上编程一样。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Bare Metal Environments],
   de: [Rein physische Umgebung],
   ja: [ベアメタル環境],
   ru: [Bare-metal среды],
   zh: [裸机环境下],
-))
+)
 
 #let ln_core = link("https://doc.rust-lang.org/core/")[libcore]
-#tr((
+#tr(
 en: [
   In a bare metal environment no code has been loaded before your program.
   Without the software provided by an OS we can not load the standard
@@ -186,18 +187,18 @@ ru: [
 ],
 zh: [
   在一个裸机环境中，程序被加载前，环境中不存在代码。没有系统提供的软件，我们不能加载标准库。相反地，程序和它使用的crates只能使用硬件(裸机)去运行。使用`no-std`可以防止rust读取标准库。标准库中与平台无关的部分在#link("https://doc.rust-lang.org/core/")[libcore]中。libcore剔除了那些在一个嵌入式环境中非必要的东西。比如用于动态分配的内存分配器。如果你需要这些或者其它的某些功能，通常会有提供这些功能的crates。
-]))
+])
 
-== #tr((
+== #tr(
   en: [The libstd Runtime],
   de: [Die libstd-Laufzeitumgebung],
   ja: [libstdランタイム],
   ru: [Рантайм libstd],
   zh: [libstd运行时],
-))
+)
 
 #let ln_std = link("https://doc.rust-lang.org/std/")[libstd]
-#tr((
+#tr(
 en: [
   As mentioned before using
   #ln_std requires some sort of
@@ -238,18 +239,18 @@ ru: [
 ],
 zh: [
   就像之前提到的，使用#ln_std;需要一些系统集成，这不仅仅是因为#ln_std;使用了一个公共的方法访问操作系统，它也提供了一个运行时环境。这个运行时环境，负责设置堆栈溢出保护，处理命令行参数，并在一个程序的主函数被激活前启动一个主线程。在一个`no_std`环境中，这个运行时环境也是不可用的。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Summary],
   de: [Zusammenfassung],
   ja: [まとめ],
   ru: [Итог],
   zh: [总结],
-))
+)
 
 #let ln_core = link("https://doc.rust-lang.org/core/")[libcore]
-#tr((
+#tr(
 en: [
   `#![no_std]` is a crate-level attribute that indicates that the crate
   will link to the core-crate instead of the std-crate. The
@@ -302,15 +303,15 @@ zh: [
   `#![no_std]`是一个crate层级的属性，它说明crate将连接至core-crate而不是std-crate。#ln_core crate是std
   crate的一个的子集，其与平台无关，它对程序将要运行的系统没有做要求。比如，它提供了像是floats，strings和切片的APIs，暴露了像是与原子操作和SIMD指令相关的处理器功能的APIs。然而，它缺少涉及到平台集成的那些APIs。由于这些特性，no_std和#ln_core;代码可以用于任何引导程序(stage
   0)像是bootloaders，固件或者内核。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Overview],
   de: [Überblick],
   ja: [概略],
   ru: [Обзор],
   zh: [概述],
-))
+)
 
 #figure(
   kind: table,
@@ -318,77 +319,77 @@ zh: [
     columns: (1fr, 11.11%, 6.94%),
     align: center,
     table.header(
-      tr((
+      tr(
         en: [feature],
         de: [Eigenschaft],
         ja: [機能],
         ru: [Возможность],
         zh: [特性],
-      )),
+      ),
       [no_std],
       [std],
     ),
-    tr((
+    tr(
       en: [heap (dynamic memory)],
       de: [heap (dynamischer Speicher)],
       ja: [ヒープ (動的メモリ)],
       ru: [heap (динамическая память)],
       zh: [堆 (dynamic memory)],
-    )),
+    ),
     [\*], [✓],
-    tr((
+    tr(
       en: [collections (Vec, BTreeMap, etc)],
       de: [collections (Vec, BTreeMap, usw.)],
       ja: [コレクション (Vec, HashMap, など)],
       ru: [коллекции (Vec, BTreeMap и т. д.)],
       zh: [容器 (Vec, BTreeMap, etc)],
-    )),
+    ),
     [\*\*], [✓],
-    tr((
+    tr(
       en: [stack overflow protection],
       de: [Schutz vor Stack-Überlauf],
       ja: [スタックオーバーフロープロテクション],
       ru: [защита от переполнения стека],
       zh: [栈溢出保护],
-    )),
+    ),
     [✘], [✓],
-    tr((
+    tr(
       en: [runs init code before main],
       de: [führt Initialisierungscode vor der main-Funktion aus],
       ja: [main関数前の初期化コード実行],
       ru: [инициализирующий код выполняется до main],
       zh: [在进入main之前运行的初始化代码],
-    )),
+    ),
     [✘], [✓],
-    tr((
+    tr(
       en: [libstd available],
       de: [libstd verfügbar],
       ja: [libstdの利用],
       ru: [libstd доступна],
       zh: [libstd available],
-    )),
+    ),
     [✘], [✓],
-    tr((
+    tr(
       en: [libcore available],
       de: [libcore verfügbar],
       ja: [libcoreの利用],
       ru: [libcore доступна],
       zh: [libcore available],
-    )),
+    ),
     [✓], [✓],
-    tr((
+    tr(
       en: [writing firmware, kernel, or bootloader code],
       de: [schreibt firmware, kernel, oder bootloader code],
       ja: [ファームウェア、カーネル、ブートローダーのコードを書く],
       ru: [разработка прошивки, ядра или загрузчика],
       zh: [编写固件，内核，或者引导程序],
-    )),
+    ),
     [✓], [✘],
   )
 )
 
 #let ln_cortex = link("https://github.com/rust-embedded/alloc-cortex-m")[alloc-cortex-m]
-#tr((
+#tr(
 en: [
   \* Only if you use the `alloc` crate and use a suitable allocator like #ln_cortex.
 ],
@@ -404,9 +405,9 @@ ru: [
 zh: [
   \* 只有在你使用了 `alloc` crate
   并设置了一个适合的分配器后，比如#ln_cortex;后可用．
-]))
+])
 
-#tr((
+#tr(
 en: [
   \*\* Only if you use the `collections` crate and configure a global default allocator.
 ],
@@ -423,9 +424,9 @@ ru: [
 zh: [
   \*\* 只有在你使用了 `collections` crate
   并配置了一个全局默认的分配器后可用．
-]))
+])
 
-#tr((
+#tr(
 en: [
   \*\* HashMap and HashSet are not available due to a lack of a secure random number generator.
 ],
@@ -439,14 +440,13 @@ ru: [
 ],
 zh: [
   \*\* 由于缺少安全的随机数产生器，所以无法使用HashMap和HashSet．
-]))
+])
 
-= #tr((
+= #tr(
   en: [See Also],
   de: [Siehe auch],
   ja: [参照],
   ru: [См. также],
   zh: [参见],
-))
-
+)
 - #link("https://github.com/rust-lang/rfcs/blob/master/text/1184-stabilize-no_std.html")[RFC-1184]

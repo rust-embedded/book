@@ -1,13 +1,14 @@
 #import "../config.typ": *
 
-#h1((en: [Tooling],
+#h1((
+  en: [Tooling],
   de: [Werkzeuge],
   ja: [ツール],
   ru: [Инструменты],
   zh: [工具],
-), offset: whole)
+))
 
-#tr((
+#tr(
 en: [
   Dealing with microcontrollers involves using several different tools as
   we'll be dealing with an architecture different than your laptop's and
@@ -30,12 +31,12 @@ ru: [
 ],
 zh: [
   与微控制器打交道需要使用几种不同的工具，因为我们要处理的架构与笔记本电脑不同，我们必须在 _远程_
-]))
+])
 
 #let ln_binutils = link("https://github.com/rust-embedded/cargo-binutils")[`cargo-binutils`]
 #let ln_qemu = link("https://www.qemu.org/")[`qemu-system-arm`]
 #let ln_generate = link("https://github.com/ashleygwilliams/cargo-generate")[`cargo-generate`]
-#tr((
+#tr(
 en: [
   We'll use all the tools listed below. Any recent version should work
   when a minimum version is not specified, but we have listed the versions
@@ -97,9 +98,9 @@ zh: [
   - 有ARM支持的GDB。强烈建议7.12或者更新的版本。测试版本: 7.10, 7.11 和 8.1
   - #ln_generate 或者 `git`。
   这些工具都是可选的，但是跟着这本书来使用它们，会更容易。
-]))
+])
 
-#tr((
+#tr(
 en: [
   The text below explains why we are using these tools. Installation
   instructions can be found on the next page.
@@ -117,17 +118,17 @@ ru: [
 ],
 zh: [
   下面的文档将解释我们为什么使用这些工具。安装指令可以在下一页找到。
-]))
+])
 
-= #tr((
+= #tr(
   en: [`cargo-generate` OR `git`],
   de: [`cargo-generate` ODER `git`],
   ja: [`cargo-generate`か`git`],
   ru: [`cargo-generate` ИЛИ `git`],
   zh: [`cargo-generate` 或者 `git`],
-))
+)
 
-#tr((
+#tr(
 en: [
   Bare metal programs are non-standard (`no_std`) Rust programs that
   require some adjustments to the linking process in order to get the
@@ -165,9 +166,9 @@ zh: [
   裸机编程是非标准Rust编程，为了得到正确的程序的内存布局，需要对链接过程进行一些调整，这要求添加一些额外的文件(比如linker
   scripts)和配置(比如linker
   flags)。我们已经为你把这些打包进了一个模板里了，你只需要补充缺失的信息(比如项目名和目标硬件的特性)。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Our template is compatible with `cargo-generate`: a Cargo subcommand for
   creating new Cargo projects from templates. You can also download the
@@ -190,11 +191,11 @@ ru: [
 ],
 zh: [
   我们的模板兼容`cargo-generate`:一个用来从模板生成新的Cargo项目的Cargo子命令。你也能使用`git`,`curl`,`wget`,或者你的网页浏览器下载模板。
-]))
+])
 
 = `cargo-binutils`
 
-#tr((
+#tr(
 en: [
   `cargo-binutils` is a collection of Cargo subcommands that make it easy
   to use the LLVM tools that are shipped with the Rust toolchain. These
@@ -220,11 +221,11 @@ ru: [
 zh: [
   `cargo-binutils`是一个Cargo命令的子集，它让我们能轻松使用Rust工具链带来的LLVM工具。这些工具包括LLVM版本的`objdump`，`nm`和`size`，用来查看二进制文件。
   在GNU
-]))
+])
 
 #{
 let cmd = `rustup component add llvm-tools`
-tr((
+tr(
   en: [
   The advantage of using these tools over GNU binutils is that (a)
   installing the LLVM tools is the same one-command installation
@@ -256,12 +257,12 @@ ru: [
 ],
 zh: [
   binutils之上使用这些工具的好处是，(a)无论你的操作系统是什么，安装这些LLVM工具都可以用同一条命令(#cmd)。(b)像是`objdump`这样的工具，支持所有`rustc`支持的架构--从ARM到x86\_64--因为它们都有一样的LLVM后端。
-]))
+])
 }
 
 = `qemu-system-arm`
 
-#tr((
+#tr(
 en: [
   QEMU is an emulator. In this case we use the variant that can fully
   emulate ARM systems. We use QEMU to run embedded programs on the host.
@@ -289,22 +290,23 @@ ru: [
 ],
 zh: [
   QEMU是一个仿真器。在这个例子里，我们使用能完全仿真ARM系统的改良版QEMU。我们使用QEMU在主机上运行嵌入式程序。多亏了它，你可以在没有任何硬件的情况下，尝试这本书的部分示例。
-]))
+])
 
-#h1((en: [Tooling for Embedded Rust Debugging],
+#h1((
+  en: [Tooling for Embedded Rust Debugging],
   de: [Werkzeuge für das Debugging von Embedded Rust],
   ru: [Инструменты для отладки встраиваемого Rust],
   zh: [用于调试嵌入式Rust的工具],
-), offset: whole)
+))
 
-= #tr((
+= #tr(
   en: [Overview],
   de: [Überblick],
   ru: [Обзор],
   zh: [概述],
-))
+)
 
-#tr((
+#tr(
 en: [
   Debugging embedded systems in Rust requires specialized tools including
   software to manage the debugging process, debuggers to inspect and
@@ -346,18 +348,18 @@ zh: [
   在Rust中调试嵌入式系统需要用到专业的工具，这包括用于管理调试进程的软件，用于观察和控制程序执行的调试器，和用于便捷主机和嵌入式设备之间进行交互的硬件探测器．这个文档会介绍像是Probe-rs和OpenOCD这样的基础软件，以及像是GDB和Probe-rs
   Visual Studio
   Code扩展这样常见的调试器．另外，该文档会覆盖像是Rusty-probe，ST-Link，J-Link，和MCU-Link这样的硬件探测器，它们整合在一起可以高效地对嵌入式设备进行调试和编程．
-]))
+])
 
-= #tr((
+= #tr(
   en: [Software that drives debugging tools],
   de: [Software, die Debugging-Werkzeuge steuert],
   ru: [Программное обеспечение, управляющее инструментами отладки],
   zh: [驱动调试工具的软件],
-))
+)
 
 == Probe-rs
 
-#tr((
+#tr(
 en: [
   Probe-rs is a modern, Rust-focused software designed to work with
   debuggers in embedded systems. Unlike OpenOCD, Probe-rs is built with
@@ -394,11 +396,11 @@ zh: [
   Probe-rs是一个现代化的，以Rust开发的软件，被设计用来配合嵌入式系统中的调试器一起工作．不像OpenOCD，Probe-rs设计的时候就考虑到了简单性，目标是减少在其它调试解决方案中常见的配置重担．
   它支持不同的探测器和目标架构，提供一个用于与嵌入式硬件交互的高层接口．Probe-rs直接集成了Rust工具链，并且通过扩展集成进了Visual
   Studio Code中，允许开发者精简它们的调试工作流程．
-]))
+])
 
 == OpenOCD (Open On-Chip Debugger)
 
-#tr((
+#tr(
 en: [
   OpenOCD is an open-source software tool used for debugging, testing, and
   programming embedded systems. It provides an interface between the host
@@ -433,16 +435,16 @@ zh: [
   OpenOCD是一个用于调试，测试，和编程嵌入式系统的开源软件工具．它提供了一个主机系统和嵌入式硬件之间的接口，支持不同的传输层，比如JTAG和SWD（Serial
   Wire
   Debug）．OpenOCD集成了GDB，其是一个调试器．OpenOCD受到了广泛的支持，拥有大量的文档和一个庞大的社区，但是配置可能会很复杂，特别是对于自定义的嵌入式设置．
-]))
+])
 
-= #tr((
+= #tr(
   en: [Debuggers],
   de: [Debugger],
   ru: [Отладчики],
   zh: [Debuggers],
-))
+)
 
-#tr((
+#tr(
 en: [
   A debugger allows developers to inspect and control the execution of a
   program in order to identify and correct errors or bugs. It provides
@@ -473,9 +475,9 @@ ru: [
 ],
 zh: [
   调试器允许开发者观察和控制一个程序的执行，以辨别和纠正错误或者bugs．它提供像是设置断点，一行一行地步进代码，和研究变量的值以及内存的状态等功能．调试器本质上是为了通过软件开发和维护，使得开发者可以确保他们的代码的行为在不同环境下就像他们预期的那样运行．
-]))
+])
 
-#tr((
+#tr(
 en: [
   Debuggers know how to:
   - Interact with the memory mapped registers. 
@@ -511,14 +513,14 @@ zh: [
   - 检测什么时候MCU因为一个调试时间被挂了起来．
   - 在遇到一个调试事件后继续MCU的执行．
   - 擦出和写入微控制器的FLASH．
-]))
+])
 
-== #tr((
+== #tr(
   en: [Probe-rs Visual Studio Code Extension],
   ru: [Расширение Probe-rs для Visual Studio Code],
-))
+)
 
-#tr((
+#tr(
 en: [
   Probe-rs has a Visual Studio Code extension, providing a seamless
   debugging experience without extensive setup. Through this connection,
@@ -544,11 +546,11 @@ ru: [
 zh: [
   Probe-rs有一个Visual Studio
   Code的扩展，提供了不需要额外设置的无缝的调试体验．通过它的帮助，开发者可以使用Rust特定的特性，像是漂亮的打印和详细的错误信息，确保它们的调试过程可以与Rust的生态对齐．
-]))
+])
 
 == TRACE32
 
-#tr((
+#tr(
 en: [
   TRACE32 is a professional debugging and tracing solution developed by
   Lauterbach for embedded systems. It supports a wide range of processor
@@ -580,11 +582,11 @@ ru: [
   точки останова и анализ трассировки в реальном времени. Он работает со
   стандартной отладочной информацией ELF/DWARF, поэтому совместим с
   бинарными файлами Rust, собранными обычными тулчейнами.
-]))
+])
 
 == GDB (GNU Debugger)
 
-#tr((
+#tr(
 en: [
   GDB is a versatile debugging tool that allows developers to examine the
   state of programs while they run or after they crash. For embedded Rust,
@@ -619,16 +621,16 @@ ru: [
 ],
 zh: [
   GDB是一个多用途的调试工具，其允许开发者研究程序的状态，无论其正在运行中还是程序崩溃后．对于嵌入式Rust，GDB通过OpenOCD或者其它的调试服务器链接到目标系统上去和嵌入式代码交互．GDB是高度可配置的，并且支持像是远程调试，变量检测，和条件断点．它可以被用于多个平台，并对Rust特定的调试需求有广泛的支持，比如好看的打印和与IDEs集成．
-]))
+])
 
-= #tr((
+= #tr(
   en: [Probes],
   de: [Probes],
   ru: [Зонды],
   zh: [探测器],
-))
+)
 
-#tr((
+#tr(
 en: [
   A hardware probe is a device used in the development and debugging of
   embedded systems to facilitate communication between a host computer and
@@ -663,11 +665,11 @@ ru: [
 ],
 zh: [
   硬件探头是一个被用于嵌入式系统的开发和调试的设备，其可以使得主机和目标嵌入式设备间的通信变得简单．它通常支持像是JTAG或者SWD这样的协议，可以编程，调试和分析嵌入式系统上的微控制器或者微处理器．硬件探头对于要设置断点，步进代码，和观察内存与处理器的寄存器的开发者来说很重要，可以让开发者们高效地实时地分析和修复问题．
-]))
+])
 
 == Rusty-probe
 
-#tr((
+#tr(
 en: [
   Rusty-probe is an open-sourced USB-based hardware debugging probe
   designed to work with probe-rs. The combination of Rusty-Probe and
@@ -689,11 +691,11 @@ ru: [
 ],
 zh: [
   Rusty-probe是一个开源的基于USB的硬件调试探测器，被设计用来辅助probe-rs一起工作．Rusy-Probe和probe-rs的结合为嵌入式Rust应用的开发者提供了一个易用的，成本高效的解决方案．
-]))
+])
 
 == ST-Link
 
-#tr((
+#tr(
 en: [
   The ST-Link is a popular debugging and programming probe developed by
   STMicroelectronics primarily for their STM32 and STM8 microcontroller
@@ -726,11 +728,11 @@ ru: [
 ],
 zh: [
   ST-Link是一个由STMicroelectronics开发的常见的调试和编程探测器，其主要用于它们的STM32和STM8微控制器系列．它支持通过JTAG或者SWD接口进行调试和编程．因为STMicroelectronics的大量的开发板对其直接支持并且它集成进了主流的IDEs中，所以使得它成为使用STM微控制器的开发者的首选．
-]))
+])
 
 == J-Link
 
-#tr((
+#tr(
 en: [
   J-Link, developed by SEGGER Microcontroller, is a robust and versatile
   debugger supporting a wide range of CPU cores and devices beyond just
@@ -764,11 +766,11 @@ ru: [
 zh: [
   J-Link是由SEGGER微控制器开发的，它是一个鲁棒和功能丰富的调试器，其支持大量的CPU内核和设备，不仅仅是ARM，比如RISC-V．因其高性能和可读性而闻名，J-Link支持不同的通信接口，包括JTAG，SWD，和fine-pitch
   JTAG接口．它因其高级的特性而受到欢迎，比如在flash存储中的无限的断点和它与多种开发环境的兼容性．
-]))
+])
 
 == MCU-Link
 
-#tr((
+#tr(
 en: [
   MCU-Link is a debugging probe that also functions as a programmer,
   provided by NXP Semiconductors. It supports a variety of ARM Cortex
@@ -799,4 +801,4 @@ zh: [
   MCU-Link是一个调试探测器，也可以作为编程器使用，由NXP
   Semiconductors提供．它支持不同的ARM Cortex微控制器且可以与像是MCUXpresso
   IDE这样的开发工具进行无缝地交互．MCU-Link因其丰富的功能和易使用而闻名，使它成为像是爱好者，教育者，和专业的开发者们的可行的选项．
-]))
+])

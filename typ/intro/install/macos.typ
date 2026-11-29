@@ -1,13 +1,12 @@
 #import "../../config.typ": *
 
-#h1([macOS],
-  offset: whole*2)
+#h1([macOS])
 <install-macos>
 
 #let brew_ln = link("http://brew.sh/")[Homebrew]
 #let ports_ln = link("https://www.macports.org/")[MacPorts]
 
-#tr((
+#tr(
 en: [
   All the tools can be installed using #brew_ln or #ports_ln:
 ],
@@ -23,14 +22,14 @@ ru: [
 ],
 zh: [
   所有的工具都可以使用#brew_ln;或者#ports_ln;来安装：
-]))
+])
 
-= #tr((
+= #tr(
   en: [Install tools with #brew_ln],
   de: [Werkzeuge mit #brew_ln installieren],
   ru: [Установка инструментов через #brew_ln],
   zh: [使用#brew_ln;安装工具],
-))
+)
 
 ```text
 $ # GDB
@@ -44,7 +43,7 @@ $ brew install qemu
 ```
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE* If OpenOCD crashes you may need to install the latest
   version using:
@@ -59,19 +58,19 @@ ru: [
 ],
 zh: [
   *注意* 如果OpenOCD崩溃了，你可能需要用以下方法安装最新版本:
-]))
+])
 ]
 
 ```text
 $ brew install --HEAD openocd
 ```
 
-= #tr((
+= #tr(
   en: [Install tools with #ports_ln],
   de: [Werkzeuge mit #ports_ln installieren],
   ru: [Установка инструментов через #ports_ln],
   zh: [使用#ports_ln;安装工具],
-))
+)
 
 ```text
 $ # GDB
@@ -84,7 +83,7 @@ $ # QEMU
 $ sudo port install qemu
 ```
 
-#tr((
+#tr(
 en: [
   That's all! Go to the #link(<verify-installation>)[next section].
 ],
@@ -99,4 +98,4 @@ ru: [
 ],
 zh: [
   这是全部内容，请转入#link(<verify-installation>)[下个章节]．
-]))
+])

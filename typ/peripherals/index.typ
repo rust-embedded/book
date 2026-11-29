@@ -1,6 +1,7 @@
 #import "../config.typ": *
 
-#h1((en: [Peripherals],
+#h1((
+  en: [Peripherals],
   de: [Peripheriegeräte],
   ja: [ペリフェラル],
   ru: [Периферия],
@@ -8,15 +9,15 @@
 ))
 <peripherals>
 
-= #tr((
+= #tr(
   en: [What are Peripherals?],
   de: [Was sind Peripheriegeräte?],
   ja: [ペリフェラルとは何か？],
   ru: [Что такое периферия?],
   zh: [什么是外设?],
-))
+)
 
-#tr((
+#tr(
 en: [
   Most Microcontrollers have more than just a CPU, RAM, or Flash Memory -
   they contain sections of silicon which are used for interacting with
@@ -48,9 +49,9 @@ ru: [
 zh: [
   大多数微处理器不仅仅有一个CPU，RAM，或者Flash存储器 -
   它们还包含被用来与微处理器的外部系统进行交互的硅片部分，通过传感器，电机控制器，或者人机接口比如一个显示器或者键盘直接和间接地与周遭世界交互。这些组件统称为外设。
-]))
+])
 
-#tr((
+#tr(
 en: [
   These peripherals are useful because they allow a developer to offload
   processing to them, avoiding having to handle everything in software.
@@ -81,9 +82,9 @@ ru: [
 ],
 zh: [
   这些外设很有用，因为它们允许一个开发者将处理工作交给它们来做，避免了必须在软件中处理每件事。就像一个桌面开发者如何将图形处理工作让给一个显卡那样，嵌入式开发者能将一些任务让给外设去做，让CPU可以把时间放在做其它更重要的事上，或者为了省电啥事也不做。
-]))
+])
 
-#tr((
+#tr(
 en: [
   If you look at the main circuit board in an old-fashioned home computer
   from the 1970s or 1980s (and actually, the desktop PCs of yesterday are
@@ -126,9 +127,9 @@ zh: [
   - 一个RAM芯片
   - 一个ROM芯片
   - 一个I/O控制器
-]))
+])
 
-#tr((
+#tr(
 en: [
   The RAM chip, ROM chip and I/O controller (the peripheral in this
   system) would be joined to the processor through a series of parallel
@@ -163,9 +164,9 @@ ru: [
 zh: [
   RAM芯片，ROM芯片和I/O控制器(这个系统中的外设)会通过一系列并行的迹(traces)又被称为一个"总线"被加进处理器中。地址总线搬运地址信息，其用来选择处理器希望跟总线上哪个设备通信，还有一个用来搬运实际数据的数据总线。在我们的嵌入式微控制器中，应用了相同的概念
   \- 只是所有的东西被打包到一片硅片上。
-]))
+])
 
-#tr((
+#tr(
 en: [
   However, unlike graphics cards, which typically have a Software API like
   Vulkan, Metal, or OpenGL, peripherals are exposed to our Microcontroller
@@ -188,17 +189,17 @@ ru: [
 ],
 zh: [
   然而，不像显卡，显卡通常有像是Vulkan，Metal，或者OpenGL这样的一个软件API。外设暴露给微控制器的是一个硬件接口，其被映射到一块存储区域。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Linear and Real Memory Space],
   de: [Linearer und realer Speicherraum],
   ja: [線形な実メモリ空間],
   ru: [Линейное адресное пространство и реальная память],
   zh: [线性的物理存储空间],
-))
+)
 
-#tr((
+#tr(
 en: [
   On a microcontroller, writing some data to some other arbitrary address,
   such as `0x4000_0000` or `0x0000_0000`, may also be a completely valid
@@ -220,9 +221,9 @@ ru: [
 zh: [
   在一个微控制器上，随便往一些地址写一些数据，比如 `0x4000_0000` 或者
   `0x0000_0000`，可能也是一个完全有效的动作。
-]))
+])
 
-#tr((
+#tr(
 en: [
   On a desktop system, access to memory is tightly controlled by the MMU,
   or Memory Management Unit. This component has two major
@@ -258,9 +259,9 @@ ru: [
 zh: [
   在一个桌面系统上，访问内存被MMU，或者内存管理单元紧紧地控制着。这个组件有两个主要责任:
   对部分内存加入访问权限(防止一个进程读取或者修改另一个进程的内存)；重映射物理内存的段到软件中使用的虚拟内存范围上。微控制器通常没有一个MMU，反而在软件中只使用真实的物理地址。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Although 32 bit microcontrollers have a real and linear address space
   from `0x0000_0000`, and `0xFFFF_FFFF`, they generally only use a few
@@ -326,26 +327,26 @@ zh: [
   ROM映射进地址 `0x000_0000` 到地址 `0x0007_FFFF` 上 (如果我们有一个512KiB
   Flash
   ROM)。微控制器设计者没有忽略这两个区域间的所有剩余空间，反而将外设的接口映射到这些地址上。最后看起来像这样:
-]))
+])
 
 #box(image("../assets/nrf52-memory-map.png"))
 
-#let ln_nrf52 = link("http://infocenter.nordicsemi.com/pdf/nRF52832_PS_v1.1.pdf", tr((
+#let ln_nrf52 = link("http://infocenter.nordicsemi.com/pdf/nRF52832_PS_v1.1.pdf", tr(
   en: [Nordic nRF52832 Datasheet (pdf)],
   ru: [Техническое описание Nordic nRF52832 (pdf)],
-)))
+))
 
 #ln_nrf52
 
-= #tr((
+= #tr(
   en: [Memory Mapped Peripherals],
   de: [Im Speicher abgebildete Peripheriegeräte],
   ja: [メモリマップド・ペリフェラル],
   ru: [Периферия, отображённая в память],
   zh: [存储映射的外设],
-))
+)
 
-#tr((
+#tr(
 en: [
   Interaction with these peripherals is simple at a first glance - write
   the right data to the correct address. For example, sending a 32 bit
@@ -375,9 +376,9 @@ ru: [
 zh: [
   乍一看，与这些外设交互很简单 -
   将正确的数据写入正确的地址。比如，在一个串行端口上发送一个32位字，可以直接把那个32位字写入某个存储地址。串行端口外设然后能自动获取和发出数据。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Configuration of these peripherals works similarly. Instead of calling a
   function to configure a peripheral, a chunk of memory is exposed which
@@ -411,13 +412,13 @@ zh: [
   这些外设的配置工作相似。不是调用一个函数去配置一个外设，而是暴露一块地址空间作为硬件API。向一个SPI频率控制寄存器写入
   `0x8000_0000`，SPI端口将会按照每秒8MB的速度发送数据。向同个地址写入
   `0x0200_0000`，SPI端口将会按照每秒125KiB的速度发送数据。这些配置寄存器看起来有点像这个:
-]))
+])
 
 #box(image("../assets/nrf52-spi-frequency-register.png"))
 
 #ln_nrf52
 
-#tr((
+#tr(
 en: [
   This interface is how interactions with the hardware are made, no matter
   what language is used, whether that language is Assembly, C, or Rust.
@@ -437,4 +438,4 @@ ru: [
 ],
 zh: [
   这个接口是关于如何与硬件交互的，其与被使用的语言无关，无论这个语言是汇编，C，或者Rust。
-]))
+])

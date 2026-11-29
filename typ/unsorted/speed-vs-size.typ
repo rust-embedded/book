@@ -1,13 +1,14 @@
 #import "../config.typ": *
 
-#h1((en: [Optimizations: the speed size tradeoff],
+#h1((
+  en: [Optimizations: the speed size tradeoff],
   de: [Optimierungen: Der Kompromiss zwischen Geschwindigkeit und Größe],
   ja: [最適化：速度とサイズのトレードオフ],
   ru: [Оптимизации: компромисс между скоростью и размером],
   zh: [优化: 速度与大小之间的博弈],
-), offset: whole)
+))
 
-#tr((
+#tr(
 en: [
   Everyone wants their program to be super fast and super small but it's
   usually not possible to have both characteristics. This section
@@ -34,17 +35,17 @@ ru: [
 ],
 zh: [
   每个人都想要程序变得即快又小，但是同时满足这两个条件是不可能的。这部分讨论`rustc`提供的不同的优化等级，和它们是如何影响执行时间和一个程序的二进制项的大小。
-]))
+])
 
-= #tr((
+= #tr(
   en: [No optimizations],
   de: [Keine Optimierungen],
   ja: [最適化なし],
   ru: [Без оптимизаций],
   zh: [无优化],
-))
+)
 
-#tr((
+#tr(
 en: [
   This is the default. When you call `cargo build` you use the development
   (AKA `dev`) profile. This profile is optimized for debugging so it
@@ -72,9 +73,9 @@ ru: [
 zh: [
   这是默认的。当你调用`cargo build`时，你使用的是development(又叫`dev`)配置。这个配置优化的目的是为了调试，因此它使能了调试信息且_关闭_了所有优化，i.e.~它使用
   `-C opt-level = 0` 。
-]))
+])
 
-#tr((
+#tr(
 en: [
   At least for bare metal development, debuginfo is zero cost in the sense
   that it won't occupy space in Flash / ROM so we actually recommend that
@@ -104,21 +105,21 @@ ru: [
 zh: [
   至少对于裸机开发来说，调试信息不会占用Flash/ROM中的空间，意味着在这种情况下，调试信息是零开销的，因此实际上我们推荐你在release配置中使能调试信息
   -- 默认它被关闭了。那会让你调试release版本的固件时可以使用断点。
-]))
+])
 
 #raw(block: true, lang: "toml",
 "[profile.release]
-# " + ts((
+# " + ts(
     en: "symbols are nice and they don't increase the size on Flash",
     de: "Symbole sind praktisch und vergroessern die Dateigroesse im Flash nicht",
     ja: "シンボルは素晴らしく、Flashのサイズを増やしません",
     ru: "символы полезны, и они не увеличивают размер во флеш-памяти",
     zh: "调试符号很好且它们不会增加Flash上的大小",
-  )) + "
+  ) + "
 debug = true
 ")
 
-#tr((
+#tr(
 en: [
   No optimizations is great for debugging because stepping through the
   code feels like you are executing the program statement by statement,
@@ -149,9 +150,9 @@ ru: [
 ],
 zh: [
   无优化对于调试来说是最好的选择，因为单步调试代码感觉像是你正在逐条语句地执行程序，且你能在GDB中`print`栈变量和函数参数。当代码被优化了，尝试打印变量会导致`$0 = <value optimized out>`被打印出来。
-]))
+])
 
-#tr((
+#tr(
 en: [
   The biggest downside of the `dev` profile is that the resulting binary
   will be huge and slow. The size is usually more of a problem because
@@ -183,9 +184,9 @@ ru: [
 zh: [
   `dev`配置最大的缺点就是最终的二进制项将会变得巨大且缓慢。大小通常是一个更大的问题，因为未优化的二进制项会占据大量KiB的Flash，你的目标设备可能没这么多Flash
   -- 结果: 你未优化的二进制项无法烧录进你的设备中！
-]))
+])
 
-#tr((
+#tr(
 en: [
   Can we have smaller, debugger friendly binaries? Yes, there's a trick.
 ],
@@ -202,18 +203,18 @@ ru: [
 ],
 zh: [
   我们可以有更小的，调试友好的二进制项吗?是的，这里有一个技巧。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Optimizing dependencies],
   de: [Optimierung der Abhängigkeiten],
   ja: [依存関係の最適化],
   ru: [Оптимизация зависимостей],
   zh: [优化依赖],
-))
+)
 
 #let url_overrides = "https://doc.rust-lang.org/cargo/reference/profiles.html#overrides"
-#tr((
+#tr(
 en: [
   There's a Cargo feature named #link(url_overrides)[`profile-overrides`]
   that lets you override the optimization level of dependencies. You can
@@ -240,9 +241,9 @@ ru: [
 zh: [
   这里有个名为#link(url_overrides)[`profile-overrides`]的Cargo
   feature，其可以让你覆盖依赖项的优化等级。你能使用这个feature去优化所有依赖的大小，而保持顶层的crate没有被优化以致调试起来友好。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Beware that generic code can sometimes be optimized alongside the crate
   where it is instantiated, rather than the crate where it is defined. If
@@ -269,9 +270,9 @@ ru: [
 zh: [
   需要知道，泛型代码有时是在它被实例化的库中被优化的，而不是它被定义的地方．如果你在你的应用中生成了一个泛型结构体的实例，
   并且发现它让代码体积变得更大，那可能是因为相关的依赖的优化等级的增加没有造成影响．
-]))
+])
 
-#tr((
+#tr(
 en: [
   Here's an example:
 ],
@@ -286,7 +287,7 @@ ru: [
 ],
 zh: [
   这是一个示例:
-]))
+])
 
 ```toml
 # Cargo.toml
@@ -298,7 +299,7 @@ name = "app"
 opt-level = "z" # +
 ```
 
-#tr((
+#tr(
 en: [
   Without the override:
 ],
@@ -313,7 +314,7 @@ ru: [
 ],
 zh: [
   没有覆盖:
-]))
+])
 
 ```text
 $ cargo size --bin app -- -A
@@ -326,7 +327,7 @@ section               size        addr
 .bss                     4  0x20000000
 ```
 
-#tr((
+#tr(
 en: [
   With the override:
 ],
@@ -341,7 +342,7 @@ ru: [
 ],
 zh: [
   有覆盖:
-]))
+])
 
 ```text
 $ cargo size --bin app -- -A
@@ -354,7 +355,7 @@ section               size        addr
 .bss                     4  0x20000000
 ```
 
-#tr((
+#tr(
 en: [
   That's a 6 KiB reduction in Flash usage without any loss in the
   debuggability of the top crate. If you step into a dependency then
@@ -394,37 +395,37 @@ zh: [
   在Flash的使用上减少了6KiB，而不会损害顶层crate的可调试性。如果你步进一个依赖项，然后你将开始再次看到那些`<value optimized out>`信息，但是通常的情况下你只想调试顶层的crate而不是依赖项。如果你
   _需要_ 调试一个依赖项，那么你可以使用`profile-overrides`
   feature去防止一个特定的依赖项被优化。看下面的例子:
-]))
+])
 
 #raw(block: true, lang: "toml",
 "# ..
 
-# " + ts((
+# " + ts(
     en: "don't optimize the `cortex-m-rt` crate",
     de: "Optimiere das `cortex-m-rt`-Crate nicht",
     ja: "`cortex-m-rt`クレートは最適化しません",
     ru: "не оптимизируем крейт `cortex-m-rt`",
     zh: "不要优化`cortex-m-rt` crate",
-  )) + "
+  ) + "
 [profile.dev.package.cortex-m-rt] # +
 opt-level = 0 # +
 
-# " + ts((
+# " + ts(
     en: "but do optimize all the other dependencies",
     de: "optimieren Sie jedoch alle anderen Abhaengigkeiten",
     ja: "しかし、他の依存クレートは最適化します",
     ru: "но оптимизируем все остальные зависимости",
     zh: "但是优化所有其它依赖项",
-  )) + "
+  ) + "
 [profile.dev.package.\"*\"]
-codegen-units = 1 # " + ts((
+codegen-units = 1 # " + ts(
                         en: "better optimizations",
                         ru: "лучшие оптимизации",
-                      )) + "
+                      ) + "
 opt-level = \"z\"
 ")
 
-#tr((
+#tr(
 en: [
   Now the top crate and `cortex-m-rt` are debugger friendly!
 ],
@@ -439,17 +440,17 @@ ru: [
 ],
 zh: [
   现在顶层的crate和`cortex-m-rt`对调试器很友好！
-]))
+])
 
-= #tr((
+= #tr(
   en: [Optimize for speed],
   de: [Auf Geschwindigkeit optimieren],
   ja: [速度の最適化],
   ru: [Оптимизация по скорости],
   zh: [优化速度],
-))
+)
 
-#tr((
+#tr(
 en: [
   As of 2018-09-18 `rustc` supports three "optimize for speed" levels:
   `opt-level = 1`, `2` and `3`. When you run `cargo build --release` you
@@ -475,9 +476,9 @@ zh: [
   自2018-09-18开始 `rustc` 支持三个 "优化速度" 的等级: `opt-level = 1`,
   `2` 和 `3` 。当你运行 `cargo build --release`
   时，你正在使用的是release配置，其默认是 `opt-level = 3` 。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Both `opt-level = 2` and `3` optimize for speed at the expense of binary
   size, but level `3` does more vectorization and inlining than level `2`.
@@ -519,9 +520,9 @@ zh: [
   都以二进制项大小为代价优化速度，但是等级`3`比等级`2`做了更多的向量化和内联。特别是，你将看到在`opt-level`等于或者大于`2`时LLVM将展开循环。循环展开在
   Flash / ROM 方面的成本相当高(e.g.~from 26 bytes to 194 for a zero this
   array loop)但是如果条件合适(迭代次数足够大)，也可以将执行时间减半。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Currently there's no way to disable loop unrolling in `opt-level = 2`
   and `3` so if you can't afford its cost you should optimize your program
@@ -544,17 +545,17 @@ ru: [
 ],
 zh: [
   现在还没有办法在`opt-level = 2`和`3`的情况下关闭循环展开，因此如果你不能接受它的开销，你应该选择优化你的程序的大小。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Optimize for size],
   de: [Nach Größe optimieren],
   ja: [サイズの最適化],
   ru: [Оптимизация по размеру],
   zh: [优化大小],
-))
+)
 
-#tr((
+#tr(
 en: [
   As of 2018-09-18 `rustc` supports two "optimize for size" levels:
   `opt-level = "s"` and `"z"`. These names were inherited from clang /
@@ -583,9 +584,9 @@ zh: [
   自2018-09-18开始`rustc`支持两个"优化大小"的等级: `opt-level = "s"` 和
   `"z"` 。这些名字传承自 clang / LLVM
   且不具有描述性，但是`"z"`意味着它产生的二进制文件比`"s"`更小。
-]))
+])
 
-#tr((
+#tr(
 en: [
   If you want your release binaries to be optimized for size then change
   the `profile.release.opt-level` setting in `Cargo.toml` as shown below.
@@ -605,20 +606,20 @@ ru: [
 ],
 zh: [
   如果你想要发布一个优化了大小的二进制项，那么改变下面展示的`Cargo.toml`中的`profile.release.opt-level`配置。
-]))
+])
 
 #raw(block: true, lang: "toml",
 "[profile.release]
-# " + ts((
+# " + ts(
     en: "or \"z\"",
     de: "oder \"z\"",
     ja: "または\"z\"",
     ru: "или \"z\"",
-  )) + "
+  ) + "
 opt-level = \"s\"
 ")
 
-#tr((
+#tr(
 en: [
   These two optimization levels greatly reduce LLVM's inline threshold, a
   metric used to decide whether to inline a function or not. One of Rust
@@ -662,9 +663,9 @@ ru: [
 zh: [
   这两个优化等级极大地减小了LLVM的内联阈值，一个用来决定是否内联或者不内联一个函数的度量。Rust其中一个概念是零成本抽象；这些抽象趋向于去使用许多新类型和小函数去保持不变量(e.g.~像是`deref`，`as_ref`这样借用内部值的函数)因此一个低内联阈值会使LLVM失去优化的机会(e.g.~去掉死分支(dead
   branches)，内联对闭包的调用)。
-]))
+])
 
-#tr((
+#tr(
 en: [
 When optimizing for size you may want to try increasing the inline
 threshold to see if that has any effect on the binary size. The
@@ -691,17 +692,17 @@ ru: [
 ],
 zh: [
   当优化大小时，你可能想要尝试增加内联阈值去观察是否会对你的二进制项的大小有影响。推荐的改变内联阈值的方法是在`.cargo/config.toml`中往其它rustflags后插入`-C inline-threshold`
-]))
+])
 
 #raw(block: true, lang: "toml",
 "# .cargo/config.toml
-# " + ts((
+# " + ts(
     en: "this assumes that you are using the cortex-m-quickstart template",
     de: "Dies setzt voraus, dass Sie die cortex-m-quickstart-Vorlage verwenden",
     ja: "cortex-m-quickstartテンプレートを使っていることを想定しています",
     ru: "предполагается, что вы используете шаблон cortex-m-quickstart",
     zh: "这里假设你正在使用cortex-m-quickstart模板",
-  )) + "
+  ) + "
 [target.'cfg(all(target_arch = \"arm\", target_os = \"none\"))']
 rustflags = [
   # ..
@@ -710,7 +711,7 @@ rustflags = [
 ")
 
 #let url_opt_lvls = "https://github.com/rust-lang/rust/blob/1.29.0/src/librustc_codegen_llvm/back/write.rs#L2105-L2122"
-#tr((
+#tr(
 en: [
   What value to use?
   #link(url_opt_lvls)[As of 1.29.0 these are the inline thresholds that the different optimization levels use]:
@@ -749,9 +750,9 @@ zh: [
   - `opt-level = 2` 使用 225
   - `opt-level = "s"` 使用 75
   - `opt-level = "z"` 使用 25
-]))
+])
 
-#tr((
+#tr(
 en: [
   You should try `225` and `275` when optimizing for size.
 ],
@@ -767,4 +768,4 @@ ru: [
 ],
 zh: [
   当优化大小时，你应该尝试`225`和`275` 。
-]))
+])

@@ -1,13 +1,12 @@
 #import "../../config.typ": *
 
-#h1([Windows],
-  offset: whole*2)
+#h1([Windows])
 <install-windows>
 
 = `arm-none-eabi-gdb`
 
 #let url_arm_gnu = "https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads"
-#tr((
+#tr(
 en: [
   ARM provides `.exe` installers for Windows. Grab one from #link(url_arm_gnu)[here],
   and follow the instructions. Just before the installation process
@@ -38,7 +37,7 @@ zh: [
   ARM提供了用于Windows的`.exe`安装程序。从#link(url_arm_gnu)[这里]获取,
   然后按照说明操作。 在完成安装之前，勾选/选择"Add path to environment
   variable"选项。 然后验证环境变量是否添加到 `%PATH%`中:
-]))
+])
 
 ```text
 $ arm-none-eabi-gdb -v
@@ -50,7 +49,7 @@ GNU gdb (GNU Tools for Arm Embedded Processors 7-2018-q2-update) 8.1.0.20180315-
 
 #let url_openocd = "https://xpack.github.io/openocd/"
 #let bin_path = `C:\Users\USERNAME\AppData\Roaming\xPacks\@xpack-dev-tools\openocd\0.10.0-13.1\.content\bin\`
-#tr((
+#tr(
 en: [
   There's no official binary release of OpenOCD for Windows but if you're
   not in the mood to compile it yourself, the xPack project provides a
@@ -81,9 +80,9 @@ ru: [
 zh: [
   OpenOCD 官方没有提供Windows的二进制版本，
   若你没有心情去折腾编译，#link(url_openocd)[这里]有xPack提供的一个二进制发布.。按照说明进行安装。然后更新你的`%PATH%` 环境变量，将安装目录包括进去。 (#bin_path, 如果使用简易安装)
-]))
+])
 
-#tr((
+#tr(
 en: [
   Verify that OpenOCD is in your `%PATH%` with:
 ],
@@ -95,7 +94,7 @@ ru: [
 ],
 zh: [
   使用以下命令验证OpenOCD是否在你的`%PATH%`环境变量中 :
-]))
+])
 
 ```text
 $ openocd -v
@@ -106,7 +105,7 @@ Open On-Chip Debugger 0.10.0
 = QEMU
 
 #let url_qemu = "https://www.qemu.org/download/#windows"
-#tr((
+#tr(
 en: [
   Grab QEMU from #link(url_qemu)[the official website].
 ],
@@ -121,18 +120,18 @@ ru: [
 ],
 zh: [
   从#link(url_qemu)[官网]获取QEMU。
-]))
+])
 
-= #tr((
+= #tr(
   en: [ST-LINK USB driver],
   de: [ST-LINK USB driver],
   ja: [ST-LINK USBドライバ],
   ru: [Драйвер USB для ST-LINK],
   zh: [ST-LINK USB driver],
-))
+)
 
 #let url_stlink = "http://www.st.com/en/embedded-software/stsw-link009.html"
-#tr((
+#tr(
 en: [
   You'll also need to install #link(url_stlink)[this USB driver]
   or OpenOCD won't work. Follow the installer instructions and make sure
@@ -158,9 +157,9 @@ zh: [
   你还需要安装这个
   #link(url_stlink)[USB驱动]
   否则OpenOCD将无法工作。按照安装程序的说明，确保你安装了正确版本（32位或64位）的驱动程序。
-]))
+])
 
-#tr((
+#tr(
 en: [
   That's all! Go to the #link(<verify-installation>)[next section].
 ],
@@ -175,4 +174,4 @@ ru: [
 ],
 zh: [
   以上是全部内容！转到 #link(<verify-installation>)[下个章节]。
-]))
+])

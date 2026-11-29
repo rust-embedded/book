@@ -1,6 +1,7 @@
 #import "../config.typ": *
 
-#h1((en: [Portability],
+#h1((
+  en: [Portability],
   de: [Portabilität],
   ja: [移植性],
   ru: [Переносимость],
@@ -8,7 +9,7 @@
 ))
 <portability>
 
-#tr((
+#tr(
 en: [
   In embedded environments portability is a very important topic: Every
   vendor and even each family from a single manufacturer offers different
@@ -35,9 +36,9 @@ ru: [
 zh: [
   在嵌入式环境中，可移植性是一个非常重要的主题:
   每个供应商甚至同个制造商的不同系列间，都提供了不同的外设和功能。同样地，与外设交互的方式也将会不一样。
-]))
+])
 
-#tr((
+#tr(
 en: [
   A common way to equalize such differences is via a layer called Hardware
   Abstraction layer or *HAL*.
@@ -55,10 +56,10 @@ ru: [
 ],
 zh: [
   通过一个被叫做硬件抽象层或者*HAL*的层去均等化这种差异是一种常见的方法。
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   Hardware abstractions are sets of routines in software that emulate some
   platform-specific details, giving programs direct access to the hardware
@@ -79,9 +80,9 @@ ru: [
 ],
 zh: [
   在软件中硬件抽象是一组函数，其模仿了一些平台特定的细节，让程序可以直接访问硬件资源。
-]))
+])
 
-#tr((
+#tr(
 en: [
   They often allow programmers to write device-independent, high
   performance applications by providing standard operating system (OS)
@@ -102,19 +103,19 @@ ja: [
 ],
 zh: [
   通过向硬件提供标准的操作系统(OS)调用，它可以让程序员编写独立于设备的高性能应用。
-]))
+])
 
 #let url_hal = "https://en.wikipedia.org/wiki/Hardware_abstraction"
-#tr((
+#tr(
   en: [_Wikipedia: #link(url_hal)[Hardware Abstraction Layer]_],
   de: [_Wikipedia: #link(url_hal)[Hardware Abstraction Layer]_],
   ja: [_Wikipedia: #link(url_hal)[ハードウェア抽象化レイヤ]_],
   zh: [_Wikipedia: #link(url_hal)[Hardware Abstraction Layer]_],
   ru: [_Википедия: #link(url_hal)[Hardware Abstraction Layer]_]
-))
+)
 ]
 
-#tr((
+#tr(
 en: [
   Embedded systems are a bit special in this regard since we typically do
   not have operating systems and user installable software but firmware
@@ -148,10 +149,10 @@ ru: [
 ],
 zh: [
   在这方面，嵌入式系统有点特别，因为通常没有操作系统和用户可安装的软件，而只有固件镜像，其作为一个整体被编译且伴着许多约束。因此虽然维基百科定义的传统方法可能有用，但是它不是确保可移植性最有效的方法。
-]))
+])
 
 #let ln_hal = link("https://crates.io/crates/embedded-hal")[embedded-hal]
-#tr((
+#tr(
 en: [
   How do we do this in Rust? Enter *#ln_hal*…
 ],
@@ -166,17 +167,17 @@ ru: [
 ],
 zh: [
   在Rust中我们要怎么实现这个目标呢?让我们进入*embedded-hal*…
-]))
+])
 
-== #tr((
+== #tr(
   en: [What is #ln_hal?],
   de: [Was ist #ln_hal?],
   ja: [embedded-halとは？],
   ru: [Что такое #ln_hal?],
   zh: [什么是embedded-hal？],
-))
+)
 
-#tr((
+#tr(
 en: [
   In a nutshell it is a set of traits which define implementation
   contracts between *HAL implementations*, *drivers* and
@@ -216,9 +217,9 @@ zh: [
   之间的实现约定(implementation
   contracts)。这些约定包括功能(即约定，如果为某个类型实现了某个trait，*HAL
   implementation*就提供了某个功能)和方法(即，如果构造一个实现了某个trait的类型，约定保障类型肯定有在trait中指定的方法)。
-]))
+])
 
-#tr((
+#tr(
 en: [
   A typical layering might look like this:
 ],
@@ -233,11 +234,11 @@ ru: [
 ],
 zh: [
   典型的分层可能如下所示:
-]))
+])
 
 #box(image("../assets/rust_layers.svg"))
 
-#tr((
+#tr(
 en: [
   Some of the defined traits in *#ln_hal* are:
   - GPIO (input and output pins)
@@ -282,9 +283,9 @@ zh: [
   - SPI
   - Timers/Countdowns
   - Analog Digital Conversion
-]))
+])
 
-#tr((
+#tr(
 en: [
   The main reason for having the *embedded-hal* traits and crates
   implementing and using them is to keep complexity in check. If you
@@ -347,17 +348,17 @@ zh: [
   implementations的数量，*N*是驱动的数量，那么如果我们要为每个应用重新发明轮子我们最终会有*M\*N*个实现，然而通过使用*embedded-hal*的traits提供的
   _API_ 将会使实现复杂性变成*M+N*
   。当然还有其它好处，比如由于API定义良好，开箱即用，导致试错减少。
-]))
+])
 
-== #tr((
+== #tr(
   en: [Users of the #ln_hal],
   de: [Nutzer von #ln_hal],
   ja: [embedded-halのユーザ],
   ru: [Пользователи #ln_hal],
   zh: [embedded-hal的用户],
-))
+)
 
-#tr((
+#tr(
 en: [
   As said above there are three main users of the HAL:
 ],
@@ -372,17 +373,17 @@ ru: [
 ],
 zh: [
   像上面所说的，HAL有三个主要用户:
-]))
+])
 
-=== #tr((
+=== #tr(
   en: [HAL implementation],
   de: [HAL-Implementierung],
   ja: [HAL実装],
   ru: [Реализация HAL],
   zh: [HAL implementation],
-))
+)
 
-#tr((
+#tr(
 en: [
   A HAL implementation provides the interfacing between the hardware and
   the users of the HAL traits. Typical implementations consist of three
@@ -425,9 +426,9 @@ zh: [
   - 生成和初始化这个类型的函数，函数经常提供不同的配置选项(速度，操作模式，使用的管脚，etc 。)
   - 与这个类型有关的一个或者多个 *embedded-hal* traits 的 `trait`
     `impl`
-]))
+])
 
-#tr((
+#tr(
 en: [
   Such a *HAL implementation* can come in various flavours:
   - Via low-level hardware access, e.g.~via registers
@@ -463,17 +464,17 @@ zh: [
   - 通过操作系统，比如通过使用Linux下的 `sysfs`
   - 通过适配器，比如一个与单元测试有关的类型的仿真
   - 通过相关硬件适配器的驱动，e.g.~I2C多路复用器或者GPIO扩展器(I2C multiplexer or GPIO expander)
-]))
+])
 
-=== #tr((
+=== #tr(
   en: [Driver],
   de: [Treiber],
   ja: [ドライバ],
   ru: [Драйвер],
   zh: [驱动],
-))
+)
 
-#tr((
+#tr(
 en: [
   A driver implements a set of custom functionality for an internal or
   external component, connected to a peripheral implementing the
@@ -506,9 +507,9 @@ ru: [
 zh: [
   驱动为一个外部或者内部组件实现了一组自定义的功能，被连接到一个实现了embedded-hal
   traits的外设上。这种驱动的典型的例子包括多种传感器(温度计，磁力计，加速度计，光照计)，显示设备(LED阵列，LCD显示屏)和执行器(电机，发送器)。
-]))
+])
 
-#tr((
+#tr(
 en: [
   A driver has to be initialized with an instance of type that implements
   a certain `trait` of the #ln_hal which is
@@ -538,17 +539,17 @@ zh: [
   必须使用实现了embedded-hal的某个`trait`的类型的实例来初始化驱动，这是通过trait
   bound来确保的，驱动也提供了它自己的类型实例，这个实例具有一组自定义的方法，这些方法允许与被驱动的设备交互。
 
-]))
+])
 
-=== #tr((
+=== #tr(
   en: [Application],
   de: [Anwendung],
   ja: [アプリケーション],
   ru: [Приложение],
   zh: [应用],
-))
+)
 
-#tr((
+#tr(
 en: [
   The application binds the various parts together and ensures that the
   desired functionality is achieved. When porting between different
@@ -600,4 +601,4 @@ ru: [
 zh: [
   应用把多个部分结合在一起并确保需要的功能被实现。当在不同的系统间移植时，这部分的适配是花费最多精力的地方，因为应用需要通过HAL
   implementation正确地初始化真实的硬件，而且不同硬件的初始化也不相同，甚至有时候差别非常大。用户的选择也在其中扮演了非常重大的角色，因为组件能被物理连接到不同的端口，硬件总线有时候需要外部硬件去匹配配置，或者用户在内部外设的使用上有不同的考量。
-]))
+])

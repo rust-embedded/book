@@ -45,7 +45,8 @@
 )
 
 // content: use in other places
-#let tr(dict, default: todo) = {
+#let tr(default: todo, ..dict) = {
+  let dict = dict.named()
   if true {
     for l in dict.keys() {
       assert(l in languages, message: "Language `"+l+"` is not supported yet")
@@ -62,17 +63,11 @@
 // str: use in code blocks
 #let ts = tr.with(default: todos)
 
-#let h1(it, offset: 0) = {
+#import "mdbook/lib.typ" as typbook
+
+#let h1(it) = {
   if type(it) == dictionary {
-    it = tr(it)
+    it = tr(..it)
   }
-  if tgt == "pdf" {
-    heading(it, depth: 1, offset: offset)
-  } else {
-    title(it)
-  }
-  /*show title: it => {
-    heading(it.body, depth: 1, offset: offset)
-  }
-  title(it)*/
+  typbook.h1(it, tgt: tgt)
 }

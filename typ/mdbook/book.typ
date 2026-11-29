@@ -111,15 +111,15 @@
 #let source_array(sources) = {
   let items = ()
   for (path, src) in sources.pairs() {
-    items.push((path, src.at("content"), src.at("title")))
+    items.push((path, src.at("content"), src.at("title"), src.at("part", default: "main")))
     let sub = src.at("sub", default: none)
     if sub != none {
       for (path, src) in sub.pairs() {
-        items.push((path, src.at("content"), src.at("title")))
+        items.push((path, src.at("content"), src.at("title"), src.at("part", default: "main")))
         let sub = src.at("sub", default: none)
         if sub != none {
           for (path, src) in sub.pairs() {
-            items.push((path, src.at("content"), src.at("title")))
+            items.push((path, src.at("content"), src.at("title"), src.at("part", default: "main")))
           }
         }
       }
@@ -208,9 +208,12 @@
   for (path, src) in sources.pairs() {
     let d = 0
     num = num.slice(0, d+1)
-    num.at(d) = num.at(d) + 1
+    let part = src.at("part", default: "main")
+    if part == "main" {
+      num.at(d) = num.at(d) + 1
+    }
     html.li(class: ("chapter-item", "expanded"), html.span(class: "chapter-link-wrapper",
-      html.a(href: prefix+path+".html", target: "_parent", [#html.strong(aria-hidden: true, num.map(i => [#i.]).join[]) #src.at("title")])
+      html.a(href: prefix+path+".html", target: "_parent", [#if part == "main" { html.strong(aria-hidden: true, num.map(i => [#i.]).join[])} #src.at("title")])
     ))
     if "sub" in src {
       html.ol(class: "section", {
@@ -349,15 +352,15 @@
   asset(data.prefix+"toc-7ac66f26_"+data.lang+".js", read("assets/"+"toc-7ac66f26.js_part1")+elem-to-string(toc_tree(sources, prefix: data.prefix))+read("assets/"+"toc-7ac66f26.js_part2"))
 
   toc(toc_tree(sources), data.prefix+"toc.html", data)
-  for (i, (path, source, title)) in sa.enumerate() {
-    let (prev_path, _, _) = if i > 0 { sa.at(i - 1) } else { (none, none, none) }
-    let (next_path, _, _) = sa.at(i + 1, default: (none, none, none))
+  for (i, (path, source, title, _)) in sa.enumerate() {
+    let (prev_path, _, _, _) = if i > 0 { sa.at(i - 1) } else { (none, none, none, "main") }
+    let (next_path, _, _, _) = sa.at(i + 1, default: (none, none, none, "main"))
     let out = data.prefix+path + ".html"
     let depth = path.split("/").len() - 1
     [
       #book_page(source, out, data, title, depth, sidebar(depth), prev_path, next_path) #lbl(path)
     ]
-    if i == 0 {
+    if i == 0 and not "index" in sources {
       let depth = 0
       book_page(source, data.prefix+"index.html", data, title, depth, sidebar(depth), prev_path, next_path)
     }
@@ -377,7 +380,6 @@
 
   let sa = source_array(sources)
   set par(justify: true)
-  set heading(numbering: "1.")
   show heading.where(level: 1): it => { pagebreak();it }
 
   show link: it => { text(fill: blue, it) }
@@ -385,24 +387,28 @@
   title_page
 
   outline(depth: 3)
-  let part = "main"
+  let prev_part = "intro"
   
   set page(numbering: "1", number-align: right + top)
 
-  for (path, source, _) in sa {
-    let offset = path.split("/").len() - 1
+  for (path, source, _, part) in sa {
+    if part != prev_part {
+        counter(heading).update(0)
+    }
+    let offset = path.split("/").len()
     if path.ends-with("/index") {
       offset = offset - 1
     }
-    if part == "main" and path.starts-with("appendix/") {
-      path = "appendix"
-      counter(heading).update(0)
-      set heading(numbering: "A.1.", offset: offset+1)
-      source
+    let numbering = if part == "main" {
+      "1."
+    } else if part == "appendix" {
+      "A.1."
     } else {
-      set heading(offset: offset+1)
-      source
+      none
     }
+    set heading(numbering: numbering, offset: offset)
+    source
+    prev_part = part
   }
 }
 
@@ -446,5 +452,15 @@
       sources,
       data,
     )
+  }
+}
+
+#let h1(it, tgt: "html") = {
+  if tgt == "pdf" {
+    context {
+      heading(it, level: heading.offset)
+    }
+  } else {
+    title(it)
   }
 }

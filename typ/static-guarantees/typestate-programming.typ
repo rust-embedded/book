@@ -1,15 +1,16 @@
 #import "../config.typ": *
 
-#h1((en: [Typestate Programming],
+#h1((
+  en: [Typestate Programming],
   de: [Typgestützte Programmierung],
   ja: [型状態プログラミング],
   ru: [Программирование на typestate],
   zh: [类型状态编程(Typestate Programming)],
-), offset: whole)
+))
 
 #let url_ts = "https://en.wikipedia.org/wiki/Typestate_analysis"
 #let url_builders = "https://doc.rust-lang.org/1.0.0/style/ownership/builders.html"
-#tr((
+#tr(
 en: [
   The concept of
   #link(url_ts)[typestates]
@@ -40,7 +41,7 @@ ru: [
 ],
 zh: [
   #link(url_ts)[typestates]的概念是指将有关对象当前状态的信息编码进该对象的类型中。虽然这听起来有点神秘，如果你在Rust中用过#link(url_builders))[建造者模式]，你就已经开始使用类型状态编程了！
-]))
+])
 
 
 ```rust
@@ -87,7 +88,7 @@ fn main() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   In this example, there is no direct way to create a `Foo` object. We
   must create a `FooBuilder`, and properly initialize it before we can
@@ -108,9 +109,9 @@ ru: [
 ],
 zh: [
   在这个例子里，不能直接生成一个`Foo`对象。必须先生成一个`FooBuilder`，并且恰当地初始化`FooBuilder`后，才能获取到需要的`Foo`对象。
-]))
+])
 
-#tr((
+#tr(
 en: [
   This minimal example encodes two states:
   - `FooBuilder`, which represents an "unconfigured", or "configuration in
@@ -139,18 +140,18 @@ zh: [
   这个最小的例子编码了两个状态:
   - `FooBuilder`，其表示一个"没有被配置"，或者"正在配置"状态
   - `Foo`，其表示了一个"被配置"，或者"可以使用"状态。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Strong Types],
   de: [Starke Typen],
   ja: [強い型],
   ru: [Строгие типы],
   zh: [强类型],
-))
+)
 
 #let url_strong = "https://en.wikipedia.org/wiki/Strong_and_weak_typing"
-#tr((
+#tr(
 en: [
   Because Rust has a #link(url_strong)[Strong Type System],
   there is no easy way to magically create an instance of `Foo`, or to
@@ -185,9 +186,9 @@ ru: [
 ],
 zh: [
   因为Rust有一个#link(url_strong)[强类型系统]，没有什么简单的方法可以奇迹般地生成一个`Foo`实例，也没有简单的方法可以不用调用`into_foo()`方法而把一个`FooBuilder`变成一个`Foo`。另外，调用`into_foo()`方法消费了最初的`FooBuilder`结构体，意味着不生成一个新的实例就不能被再次使用它。
-]))
+])
 
-#tr((
+#tr(
 en: [
   This allows us to represent the states of our system as types, and to
   include the necessary actions for state transitions into the methods
@@ -217,4 +218,4 @@ ja: [
 zh: [
   这允许我们可以将系统的状态表示成类型，把状态转换必须的动作包括进转换两个类型的方法中。通过生成一个
   `FooBuilder`，转换成一个 `Foo` 对象，我们已经使用了一个基本的状态机。
-]))
+])

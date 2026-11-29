@@ -1,10 +1,9 @@
 #import "../../config.typ": *
 
-#h1([Linux],
-  offset: whole*2)
+#h1([Linux])
 <install-linux>
 
-#tr((
+#tr(
 en: [
   Here are the installation commands for a few Linux distributions.
 ],
@@ -19,17 +18,17 @@ ru: [
 ],
 zh: [
   这部分是在某些Linux发行版下的安装指令。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Packages],
   de: [Pakete],
   ja: [Packages],
   ru: [Пакеты],
   zh: [依赖包],
-))
+)
 
-#tr((
+#tr(
 en: [
   - Ubuntu 18.04 or newer / Debian stretch or newer
 ],
@@ -44,10 +43,10 @@ ru: [
 ],
 zh: [
   - Ubuntu 18.04 或者更新的版本 / Debian stretch 或者更新的版本
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE* `gdb-multiarch` is the GDB command you'll use to debug
   your ARM Cortex-M programs
@@ -66,24 +65,25 @@ ru: [
 ],
 zh: [
   * 注意* `gdb-multiarch` 是你将用来调试你的ARM
-]))
+])
 ]
 
 ```console
 sudo apt install gdb-multiarch openocd qemu-system-arm
 ```
 
-#let _and_ = tr((
+#let _and_ = tr(
   en: [ and ],
   de: [ und ],
   ja: [と],
   ru: [ и ],
-), default: [ and ])
+  default: [ and ]
+)
 
 - Ubuntu 14.04#_and_;16.04
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE* `arm-none-eabi-gdb` is the GDB command you'll use to debug
   your ARM Cortex-M programs
@@ -103,14 +103,14 @@ ru: [
 zh: [
   *注意* `arm-none-eabi-gdb` 是你将用来调试你的ARM
   Cortex-M程序的GDB命令
-]))
+])
 ]
 
 ```console
 sudo apt install gdb-arm-none-eabi openocd qemu-system-arm
 ```
 
-#tr((
+#tr(
 en: [
   - Fedora 27 or newer
 ],
@@ -125,7 +125,7 @@ ru: [
 ],
 zh: [
   - Fedora 27 或者更新的版本
-]))
+])
 
 ```console
 sudo dnf install gdb openocd qemu-system-arm
@@ -134,7 +134,7 @@ sudo dnf install gdb openocd qemu-system-arm
 - Arch Linux
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE* `arm-none-eabi-gdb` is the GDB command you'll use to debug
   ARM Cortex-M programs
@@ -153,23 +153,23 @@ ru: [
 ],
 zh: [
   *注意* `arm-none-eabi-gdb` 是你将用来调试你的ARM Cortex-M程序的GDB命令
-]))
+])
 ]
 
 ```console
 sudo pacman -S arm-none-eabi-gdb qemu-system-arm openocd
 ```
 
-= #tr((
+= #tr(
   en: [udev rules],
   de: [udev-Regeln],
   ja: [udevルール],
   ru: [Правила udev],
   zh: [udev 规则],
-))
+)
 <linux-udev-rules>
 
-#tr((
+#tr(
 en: [
   This rule lets you use OpenOCD with the Discovery board without root privilege.
 ],
@@ -184,10 +184,10 @@ ru: [
 ],
 zh: [
   这个规则可以让你在不使用超级用户权限的情况下，使用OpenOCD和Discovery开发板。
-]))
+])
 
 #let file_stlink = `/etc/udev/rules.d/70-st-link.rules`
-#tr((
+#tr(
 en: [
   Create the file #file_stlink with the contents shown below.
 ],
@@ -203,7 +203,7 @@ ru: [
 ],
 zh: [
   生成包含下列内容的 #file_stlink 文件
-]))
+])
 
 ```text
 # STM32F3DISCOVERY rev A/B - ST-LINK/V2
@@ -213,7 +213,7 @@ ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3748", TAG+="uaccess"
 ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374b", TAG+="uaccess"
 ```
 
-#tr((
+#tr(
 en: [
   Then reload all the udev rules with:
 ],
@@ -228,13 +228,13 @@ ru: [
 ],
 zh: [
   然后重新加载所有的udev规则
-]))
+])
 
 ```console
 sudo udevadm control --reload-rules
 ```
 
-#tr((
+#tr(
 en: [
   If you had the board plugged to your laptop, unplug it and then plug it again.
 ],
@@ -250,9 +250,9 @@ ru: [
 ],
 zh: [
   如果你已经把开发板插入到笔记本中了，请拔下它然后再插上它。
-]))
+])
 
-#tr((
+#tr(
 en: [
   You can check the permissions by running this command:
 ],
@@ -267,13 +267,13 @@ ru: [
 ],
 zh: [
   你可以通过运行这个命令检查权限:
-]))
+])
 
 ```console
 lsusb
 ```
 
-#tr((
+#tr(
 en: [
   Which should show something like
 ],
@@ -285,7 +285,7 @@ ru: [
 ],
 zh: [
   终端可能有如下显示
-]))
+])
 
 ```text
 (..)
@@ -298,7 +298,7 @@ Bus 001 Device 018: ID 0483:374b STMicroelectronics ST-LINK/V2.1
 
 #let dev_pth = `/dev/bus/usb/<bus>/<device>`
 
-#tr((
+#tr(
 en: [
   Take note of the bus and device numbers. Use those numbers to create a
   path like #dev_pth. Then use this path like so:
@@ -314,7 +314,7 @@ ru: [
 ],
 zh: [
   记住bus和device号，使用这些数字组合成一个像是 #dev_pth 这样的路径。然后像这样使用这个路径:
-]))
+])
 
 ```console
 ls -l /dev/bus/usb/001/018
@@ -333,7 +333,7 @@ user::rw-
 user:you:rw-
 ```
 
-#tr((
+#tr(
 en: [
   The `+` appended to permissions indicates the existence of an extended
   permission. The `getfacl` command tells the user `you` can make use of
@@ -356,9 +356,9 @@ ru: [
 zh: [
   权限后的 `+` 指出存在一个扩展权限。`getfacl`
   命令显示，`user`也就是`你`，可以使用这个设备。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Now, go to the #link(<verify-installation>)[next section].
 ],
@@ -373,4 +373,4 @@ ru: [
 ],
 zh: [
   现在，去往#link(<verify-installation>)[下个章节].
-]))
+])

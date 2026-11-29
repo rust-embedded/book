@@ -1,13 +1,14 @@
 #import "../config.typ": *
 
-#h1((en: [Interrupts],
+#h1((
+  en: [Interrupts],
   de: [Interrupts],
   ja: [割り込み],
   ru: [Прерывания],
   zh: [中断],
-), offset: whole)
+))
 
-#tr((
+#tr(
 en: [
   Interrupts differ from exceptions in a variety of ways but their
   operation and use is largely similar and they are also handled by the
@@ -37,9 +38,9 @@ ru: [
 ],
 zh: [
   虽然中断和异常在很多方面都不一样，但是它们的操作和使用几乎是一样的，且它们也能被同一个中断控制器处理。然而异常是由Cortex-M微架构定义的，中断在命名和功能上总是由特定厂商(经常甚至是芯片)实现的。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Interrupts do allow for a lot of flexibility which needs to be accounted
   for when attempting to use them in an advanced way. We will not cover
@@ -90,9 +91,9 @@ zh: [
   - 中断有可以编程的优先级，其决定了它们的处理函数的执行顺序。
   - 中断能嵌套且抢占，i.e.~一个中断处理函数的执行可以被其它更高优先级的中断打断。
   - 通常需要清除掉导致中断被触发的原因，避免无限地再次进入中断处理函数。
-]))
+])
 
-#tr((
+#tr(
 en: [
   The general initialization steps at runtime are always the same:
   - Setup the peripheral(s) to generate interrupts requests at the desired occasions
@@ -126,10 +127,10 @@ zh: [
   - 设置外设在想要的事件发生时产生中断请求
   - 在中断控制器中设置需要的中断处理函数的优先级 
   - 在中断控制器中使能中断处理函数
-]))
+])
 
 #let ln_int = link("https://docs.rs/cortex-m-rt-macros/0.1.5/cortex_m_rt_macros/attr.interrupt.html")[`interrupt`]
-#tr((
+#tr(
 en: [
   Similarly to exceptions, the cortex-m-rt crate exposes an #ln_int
   attribute for declaring interrupt handlers. However, this attribute is
@@ -160,9 +161,9 @@ zh: [
   #todoupd("zh")
   与异常相似，`cortex-m-rt`
   crate提供了一个#ln_int;属性去声明中断处理函数。可用的中断(及它们在中断向量表中的位置)通常由`svd2rust`从一个SVD描述文件自动地生成。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Instead, you should use the re-exported version of the interrupt
   attribute provided by the device crate (usually generated using
@@ -187,37 +188,37 @@ ru: [
   может проверить, существует ли прерывание на целевом устройстве. Список
   доступных прерываний и их позиций в таблице векторов прерываний обычно
   автоматически генерируется из файла SVD с помощью svd2rust.
-]))
+])
 
 #raw(block: true, lang: "rust",
 "rust
-use lm3s6965::interrupt; // " + ts((
+use lm3s6965::interrupt; // " + ts(
                             en: "Re-exported attribute from the device crate",
                             de: "Aus dem Device-Crate zurueck-exportiertes Attribut",
                             ru: "Повторно экспортированный атрибут из крейта устройства",
-                          )) + "
+                          ) + "
 
-// " + ts((
+// " + ts(
     en: "Interrupt handler for the Timer2 interrupt",
     de: "Interrupt-Handler fuer den Timer2-Interrupt",
     ja: "タイマ2割り込みの割り込みハンドラ",
     ru: "Обработчик прерывания для прерывания Timer2",
     zh: "Timer2中断的中断处理函数",
-  )) + "
+  ) + "
 #[interrupt]
 fn TIMER2A() {
     // ..
-    // " + ts((
+    // " + ts(
         en: "Clear reason for the generated interrupt request",
         de: "Eindeutiger Grund fuer die generierte Interrupt-Anforderung",
         ja: "発生した割り込み要求の原因をクリアします",
         ru: "Сбросить причину, по которой сгенерирован запрос прерывания",
         zh: "清除生成中断请求的原因",
-      )) + "
+      ) + "
 }
 ")
 
-#tr((
+#tr(
 en: [
   Interrupt handlers look like plain functions (except for the lack of
   arguments) similar to exception handlers. However they can not be called
@@ -247,9 +248,9 @@ ru: [
 ],
 zh: [
   中断处理函数和异常处理函数一样看起来像是普通的函数(除了没有入参)。然而由于特殊的调用规定，它不能被固件的其它部分直接调用。然而，可以在软件中生成中断请求，转移到中断处理函数中。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Similar to exception handlers it is also possible to declare
   `static mut` variables inside the interrupt handlers for _safe_ state keeping.
@@ -270,25 +271,25 @@ ru: [
 zh: [
   与异常处理函数一样，也能在中断处理函数中声明`static mut`变量且保持
   _safe_ 状态。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#[interrupt]
 fn TIMER2A() {
     static mut COUNT: u32 = 0;
 
-    // " + ts((
+    // " + ts(
         en: "`COUNT` has type `&mut u32` and it's safe to use",
         de: "`COUNT` hat den Typ `&mut u32` und ist sicher zu verwenden.",
         ja: "`COUNT`は`&mut u32`の型を持っており、その使用は安全です",
         ru: "`COUNT` имеет тип `&mut u32`, и её безопасно использовать",
         zh: "`COUNT` 的类型是 `&mut u32` 且它用起来安全",
-      )) + "
+      ) + "
     *COUNT += 1;
 }
 ")
 
-#tr((
+#tr(
 en: [
   For a more detailed description about the mechanisms demonstrated here
   please refer to the #link(<getting-started-exceptions>)[exceptions section].
@@ -307,4 +308,4 @@ ru: [
 ],
 zh: [
   关于这里所说的机制的更多细节描述，请参考#link(<getting-started-exceptions>)[异常章节]。
-]))
+])

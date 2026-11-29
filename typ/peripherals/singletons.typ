@@ -1,14 +1,15 @@
 #import "../config.typ": *
 
-#h1((en: [Singletons],
+#h1((
+  en: [Singletons],
   de: [Singletons],
   ja: [シングルトン],
   ru: [Синглтоны],
   zh: [单例],
-), offset: whole)
+))
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   In software engineering, the singleton pattern is a software design
   pattern that restricts the instantiation of a class to one object.
@@ -26,10 +27,10 @@ ru: [
 ],
 zh: [
 	在软件工程中，单例模式是一个软件设计模式，其限制了一个类到一个对象的实例化。
-]))
+])
 
 #let url_singleton = "https://en.wikipedia.org/wiki/Singleton_pattern"
-#tr((
+#tr(
 en: [
   _Wikipedia: #link(url_singleton)[Singleton Pattern]_
 ],
@@ -44,18 +45,18 @@ ru: [
 ],
 zh: [
 	_Wikipedia: #link(url_singleton)[Singleton Pattern]_
-]))
+])
 ]
 
-= #tr((
+= #tr(
   en: [But why can't we just use global variable(s)?],
   de: [Aber warum können wir nicht einfach globale Variable(n) verwenden?],
   ja: [なぜグローバル変数は使えないのか？],
   ru: [Почему нельзя просто использовать глобальные переменные?],
   zh: [为什么不可以使用全局变量？],
-))
+)
 
-#tr((
+#tr(
 en: [
   We could make everything a public static, like this
 ],
@@ -70,7 +71,7 @@ ru: [
 ],
 zh: [
 	可以像这样，我们可以使每个东西都变成公共静态的(public static):
-]))
+])
 
 ```rust
 static mut THE_SERIAL_PORT: SerialPort = SerialPort;
@@ -82,7 +83,7 @@ fn main() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   But this has a few problems. It is a mutable global variable, and in
   Rust, these are always unsafe to interact with. These variables are also
@@ -109,17 +110,17 @@ ru: [
 ],
 zh: [
 	但是这个带来了一些问题。它是一个可变的全局变量，在Rust，与这些变量交互总是unsafe的。这些变量在你所有的程序间也是可见的，意味着借用检查器不能帮你跟踪这些变量的引用和所有权。
-]))
+])
 
-= #tr((
+= #tr(
   en: [How do we do this in Rust?],
   de: [Wie machen wir das in Rust?],
   ja: [Rustではどうするか？],
   ru: [Как это сделать в Rust?],
   zh: [在Rust中要怎么做?],
-))
+)
 
-#tr((
+#tr(
 en: [
   Instead of just making our peripheral a global variable, we might
   instead decide to make a structure, in this case called `PERIPHERALS`,
@@ -143,7 +144,7 @@ zh: [
 	与其只是让我们的外设变成一个全局变量，我们不如创造一个结构体，在这个例子里其被叫做
 	`PERIPHERALS`，这个全局变量对于我们的每个外设，它都有一个与之对应的
 	`Option<T>` ．
-]))
+])
 
 ```rust
 struct Peripherals {
@@ -160,7 +161,7 @@ static mut PERIPHERALS: Peripherals = Peripherals {
 };
 ```
 
-#tr((
+#tr(
 en: [
   This structure allows us to obtain a single instance of our peripheral.
   If we try to call `take_serial()` more than once, our code will panic!
@@ -181,23 +182,23 @@ ru: [
 ],
 zh: [
 	这个结构体允许我们获得一个外设的实例。如果我们尝试调用`take_serial()`获得多个实例，我们的代码将会抛出运行时恐慌(panic)！
-]))
+])
 
 #raw(block: true, lang: "rust",
 "fn main() {
     let serial_1 = unsafe { PERIPHERALS.take_serial() };
-    // " + ts((
+    // " + ts(
         en: "This panics!",
         de: "Dies loest eine panic aus!",
         ja: "これはパニックします！",
         ru: "Это вызывает панику!",
         zh: "这里造成运行时恐慌！",
-      )) + "
+      ) + "
     // let serial_2 = unsafe { PERIPHERALS.take_serial() };
 }
 ")
 
-#tr((
+#tr(
 en: [
   Although interacting with this structure is `unsafe`, once we have the
   `SerialPort` it contained, we no longer need to use `unsafe`, or the
@@ -219,9 +220,9 @@ ru: [
 zh: [
 	虽然与这个结构体交互是`unsafe`，然而一旦我们获得了它包含的
 	`SerialPort`，我们将不再需要使用`unsafe`，或者`PERIPHERALS`结构体。
-]))
+])
 
-#tr((
+#tr(
 en: [
   This has a small runtime overhead because we must wrap the `SerialPort`
   structure in an option, and we'll need to call `take_serial()` once,
@@ -250,17 +251,17 @@ zh: [
 	结构体进一个option中，且我们将需要调用一次
 	`take_serial()`，但是这种少量的前期成本，能使我们在接下来的程序中使用借用检查器(borrow
 	checker) 。
-]))
+])
 
-= #tr((
+= #tr(
   en: [Existing library support],
   de: [Vorhandene Bibliotheksunterstützung],
   ja: [既存のライブラリによるサポート],
   ru: [Поддержка в существующих библиотеках],
   zh: [已存在的库支持],
-))
+)
 
-#tr((
+#tr(
 en: [
   Although we created our own `Peripherals` structure above, it is not
   necessary to do this for your code. the `cortex_m` crate contains a
@@ -284,32 +285,32 @@ zh: [
 	虽然我们在上面生成了我们自己的 `Peripherals`
 	结构体，但这并不是必须的。`cortex_m` crate 包含一个被叫做 `singleton!()`
 	的宏，它可以为你完成这个任务。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "use cortex_m::singleton;
 
 fn main() {
-    // " + ts((
+    // " + ts(
         en: "OK if `main` is executed only once",
         de: "In Ordnung, wenn `main` nur einmal ausgefuehrt wird.",
         ja: "`main`が一度だけしか実行されなければOKです",
         ru: "Допустимо, если `main` выполняется только один раз",
         zh: "OK 如果 `main` 只被执行一次",
-      )) + "
+      ) + "
     let x: &'static mut bool =
         singleton!(: bool = false).unwrap();
 }
 ")
 
-#link("https://docs.rs/cortex-m/latest/cortex_m/macro.singleton.html", tr((
+#link("https://docs.rs/cortex-m/latest/cortex_m/macro.singleton.html", tr(
   en: [cortex_m docs],
   de: [cortex_m Dokumente],
   ru: [документация cortex_m],
-)))
+))
 
 #let ln_rtic = link("https://github.com/rtic-rs/cortex-m-rtic")[`cortex-m-rtic`]
-#tr((
+#tr(
 en: [
   Additionally, if you use #ln_rtic, the
   entire process of defining and obtaining these peripherals are
@@ -333,7 +334,7 @@ zh: [
 	另外，如果你使用
 	#ln_rtic，它将获取和定义这些外设的整个过程抽象了出来，你将获得一个`Peripherals`结构体，其包含了所有你定义了的项的一个非
 	`Option<T>` 的版本。
-]))
+])
 
 
 #raw(block: true, lang: "rust",
@@ -344,34 +345,34 @@ const APP: () = {
     fn init(cx: init::Context) {
         static mut X: u32 = 0;
          
-        // " + ts((
+        // " + ts(
             en: "Cortex-M peripherals",
             de: "Cortex-M-Peripherie",
             ru: "Периферия Cortex-M",
             zh: "Cortex-M外设",
-          )) + "
+          ) + "
         let core: cortex_m::Peripherals = cx.core;
         
-        // " + ts((
+        // " + ts(
             en: "Device specific peripherals",
             de: "Geraetespezifische Peripheriegeraete",
             ru: "Периферия, специфичная для устройства",
             zh: "设备特定的外设",
-          )) + "
+          ) + "
         let device: lm3s6965::Peripherals = cx.device;
     }
 }
 ")
 
-= #tr((
+= #tr(
   en: [But why?],
   de: [Aber warum?],
   ja: [しかしなぜ？],
   ru: [Но зачем?],
   zh: [为什么？],
-))
+)
 
-#tr((
+#tr(
 en: [
   But how do these Singletons make a noticeable difference in how our Rust
   code works?
@@ -388,20 +389,20 @@ ru: [
 ],
 zh: [
 	但是这些单例模式是如何使我们的Rust代码在工作方式上产生很大不同的?
-]))
+])
 
 #raw(block: true, lang: "rust",
 "impl SerialPort {
     const SER_PORT_SPEED_REG: *mut u32 = 0x4000_1000 as _;
 
     fn read_speed(
-        &self // " + ts((
+        &self // " + ts(
                   en: "<------ This is really, really important",
                   de: "<------ Das ist wirklich, wirklich wichtig.",
                   ja: "<------ これは本当に、本当に重要です。",
                   ru: "<------ Это действительно очень важно",
                   zh: "<------ 这个真的真的很重要",
-                )) + "
+                ) + "
     ) -> u32 {
         unsafe {
             ptr::read_volatile(Self::SER_PORT_SPEED_REG)
@@ -410,7 +411,7 @@ zh: [
 }
 ")
 
-#tr((
+#tr(
 en: [
   There are two important factors in play here:
   - Because we are using a singleton, there is only one way or place to
@@ -443,9 +444,9 @@ zh: [
 		`SerialPort` 结构体。
 	- 为了调用 `read_speed()` 方法，我们必须拥有一个 `SerialPort`
 		结构体的所有权或者一个引用。
-]))
+])
 
-#tr((
+#tr(
 en: [
   These two factors put together means that it is only possible to access
   the hardware if we have appropriately satisfied the borrow checker,
@@ -470,41 +471,41 @@ ru: [
 ],
 zh: [
 	这两个因素放在一起意味着，只有当我们满足了借用检查器的条件时，我们才有可能访问硬件，也意味着在任何时候不可能存在多个对同一个硬件的可变引用(&mut)！
-]))
+])
 
 #raw(block: true, lang: "rust",
 "fn main() {
-    // " + ts((
+    // " + ts(
         en: "missing reference to `self`! Won't work.",
         de: "Verweis auf `self` fehlt! Das wird nicht funktionieren.",
         ja: "`self`への参照が見つかりません。これはうまく動きません。",
         ru: "Нет ссылки на `self`! Не сработает.",
         zh: "缺少对`self`的引用！将不会工作。",
-      )) + "
+      ) + "
     // SerialPort::read_speed();
 
     let serial_1 = unsafe { PERIPHERALS.take_serial() };
 
-    // " + ts((
+    // " + ts(
         en: "you can only read what you have access to",
         de: "Sie koennen nur lesen, worauf Sie Zugriff haben",
         ja: "アクセスできるものだけ読み出すことができます。",
         ru: "Можно читать только то, к чему у вас есть доступ",
         zh: "你只能读取你有权访问的内容",
-      )) + "
+      ) + "
     let _ = serial_1.read_speed();
 }
 ")
 
-= #tr((
+= #tr(
   en: [Treat your hardware like data],
   de: [Behandle deine Hardware wie Daten],
   ja: [ハードウェアをデータのように扱う],
   ru: [Относитесь к аппаратуре как к данным],
   zh: [像对待数据一样对待硬件],
-))
+)
 
-#tr((
+#tr(
 en: [
   Additionally, because some references are mutable, and some are
   immutable, it becomes possible to see whether a function or method could
@@ -525,9 +526,9 @@ ru: [
 ],
 zh: [
 	另外，因为一些引用是可变的，一些是不可变的，就可以知道一个函数或者方法是否有能力修改硬件的状态。比如，
-]))
+])
 
-#tr((
+#tr(
 en: [
   This is allowed to change hardware settings:
 ],
@@ -542,7 +543,7 @@ ru: [
 ],
 zh: [
 	这个函数可以改变硬件的配置:
-]))
+])
 
 ```rust
 fn setup_spi_port(
@@ -553,7 +554,7 @@ fn setup_spi_port(
 }
 ```
 
-#tr((
+#tr(
 en: [
   This isn't:
 ],
@@ -568,7 +569,7 @@ ru: [
 ],
 zh: [
   这个不行:
-]))
+])
 
 ```rust
 fn read_button(gpio: &GpioPin) -> bool {
@@ -576,7 +577,7 @@ fn read_button(gpio: &GpioPin) -> bool {
 }
 ```
 
-#tr((
+#tr(
 en: [
   This allows us to enforce whether code should or should not make changes
   to hardware at *compile time*, rather than at runtime. As a note,
@@ -606,4 +607,4 @@ ru: [
 ],
 zh: [
 	这允许我们在*编译时*而不是运行时强制代码是否应该或者不应该对硬件进行修改。要注意，这通常在只有一个应用的情况下起作用，但是对于裸机系统来说，我们的软件将被编译进一个单一应用中，因此这通常不是一个限制。
-]))
+])

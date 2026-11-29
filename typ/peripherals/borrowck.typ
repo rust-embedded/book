@@ -1,13 +1,14 @@
 #import "../config.typ": *
 
-#h1((en: [Mutable Global State],
+#h1((
+  en: [Mutable Global State],
   de: [Veränderbarer globaler Zustand],
   ja: [ミュータブルでグローバルな状態],
   ru: [Изменяемое глобальное состояние],
   zh: [可变的全局状态],
-), offset: whole)
+))
 
-#tr((
+#tr(
 en: [
   Unfortunately, hardware is basically nothing but mutable global state,
   which can feel very frightening for a Rust developer. Hardware exists
@@ -32,17 +33,17 @@ ru: [
 ],
 zh: [
   不幸的是，硬件本质上是个可变的全局状态，Rust开发者可能会对此感到很害怕。因为硬件独立于我们所写的代码的结构，能被真实世界在任何时候改变。
-]))
+])
 
-= #tr((
+= #tr(
   en: [What should our rules be?],
   de: [Wie sollten unsere Regeln sein?],
   ja: [何をルールとするべきか？],
   ru: [Какими должны быть наши правила?],
   zh: [我们应该遵循什么规则?],
-))
+)
 
-#tr((
+#tr(
 en: [
   How can we reliably interact with these peripherals?
   + Always use `volatile` methods to read or write to peripheral memory,
@@ -82,17 +83,17 @@ zh: [
   + 总是使用 `volatile` 方法去读或者写外设存储器。因为它随时会改变。
   + 在软件中，我们应该能共享任何数量的关于这些外设的只读访问
   + 如果某个软件可以读写一个外设，它应该保有对那个外设的唯一引用。
-]))
+])
 
-= #tr((
+= #tr(
   en: [The Borrow Checker],
   de: [Der Borrow-Checker],
   ja: [借用チェッカ],
   ru: [Анализатор заимствований (borrow checker)],
   zh: [借用检查器],
-))
+)
 
-#tr((
+#tr(
 en: [
   The last two of these rules sound suspiciously similar to what the
   Borrow Checker does already!
@@ -110,9 +111,9 @@ ru: [
 ],
 zh: [
   这些规则最后两个听起来与借用检查器在做的事情很像！
-]))
+])
 
-#tr((
+#tr(
 en: [
   Imagine if we could pass around ownership of these peripherals, or offer
   immutable or mutable references to them?
@@ -131,9 +132,9 @@ ru: [
 ],
 zh: [
   思考一下，我们是否可以传递这些外设的所有权，或者提供对它们的可变或者不可变的引用？
-]))
+])
 
-#tr((
+#tr(
 en: [
   Well, we can, but for the Borrow Checker, we need to have exactly one
   instance of each peripheral, so Rust can handle this correctly. Well,
@@ -159,4 +160,4 @@ ru: [
 ],
 zh: [
   我们当然可以，但是对于借用检查器来说，每个外设只有一个实例的话，Rust才可以正确地处理这件事。幸运的是，在硬件中，任何给定的外设，只有一个实例，但是我们该如何将它暴露在代码的结构中呢？
-]))
+])

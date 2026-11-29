@@ -1,14 +1,15 @@
 #import "../config.typ": *
 
-#h1((en: [Meet Your Hardware],
+#h1((
+  en: [Meet Your Hardware],
   de: [Lernen Sie Ihre Hardware kennen],
   ja: [ハードウェアとの出会い],
   ru: [Знакомство с оборудованием],
   uk: [Зустрічайте залізо],
   zh: [熟悉你的硬件],
-), offset: whole)
+))
 
-#tr((
+#tr(
 en: [
   Let's get familiar with the hardware we'll be working with.
 ],
@@ -26,22 +27,22 @@ uk: [
 ],
 zh: [
   先来熟悉下我们要用的硬件。
-]))
+])
 
 #figure(
   image("../assets/f3.jpg")
 )
 
-= #tr((
+= #tr(
   en: [STM32F3DISCOVERY (the "F3")],
   de: [STM32F3DISCOVERY (die "F3")],
   ja: [STM32F3DISCOVERY ("F3")],
   ru: [STM32F3DISCOVERY («F3»)],
   uk: [STM32F3DISCOVERY (скорочено "F3")],
   zh: [STM32F3DISCOVERY (the "F3")],
-))
+)
 
-#tr((
+#tr(
 en: [
   What does this board contain?
 ],
@@ -59,7 +60,7 @@ uk: [
 ],
 zh: [
   这个板子有什么？
-]))
+])
 
 #let url_f303 = "https://www.st.com/en/microcontrollers/stm32f303vc.html"
 #let wiki_accelerometer = "https://en.wikipedia.org/wiki/Accelerometer"
@@ -68,7 +69,7 @@ zh: [
 #let wiki_gyroscope = "https://en.wikipedia.org/wiki/Gyroscope"
 #let url_l3gd20 = "https://www.pololu.com/file/0J563/L3GD20.pdf"
 #let url_f103 = "https://www.st.com/en/microcontrollers/stm32f103cb.html"
-#tr((
+#tr(
 en: [
   - A #link(url_f303)[STM32F303VCT6] microcontroller. This microcontroller has
     - A single-core ARM Cortex-M4F processor with hardware support for
@@ -191,10 +192,10 @@ zh: [
   - 一个二级微控制器:
     #link(url_f103)[STM32F103]。这个微控制器实际上是一个板载编程器/调试器的一部分，与名为"USB
     ST-LINK"的USB端口相连。
-]))
+])
 
 #let url_f3disco = "https://www.st.com/en/evaluation-tools/stm32f3discovery.html"
-#tr((
+#tr(
 en: [
   For a more detailed list of features and further specifications of the
   board take a look at the #link(url_f3disco)[STMicroelectronics] website.
@@ -213,11 +214,10 @@ uk: [
 ],
 zh: [
   关于所列举的功能的更多细节和开发板的更多规格请查阅#link(url_f3disco)[STMicroelectronics]网站。
-]))
-
+])
 
 #let url_f303_ds = "https://www.st.com/resource/en/datasheet/stm32f303vc.pdf"
-#tr((
+#tr(
 en: [
   A word of caution: be careful if you want to apply external signals to
   the board. The microcontroller STM32F303VCT6 pins take a nominal voltage
@@ -245,4 +245,4 @@ uk: [
 zh: [
   提醒一句:
   如果想要为板子提供外部信号，请小心。微控制器STM32F303VCT6管脚的标称电压是3.3伏。更多信息请查看#link(url_f303_ds)[6.2 Absolute maximum ratings section in the manual]。
-]))
+])

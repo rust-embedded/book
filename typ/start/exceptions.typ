@@ -1,14 +1,15 @@
 #import "../config.typ": *
 
-#h1((en: [Exceptions],
+#h1((
+  en: [Exceptions],
   de: [Ausnahmen (Exceptions)],
   ja: [例外],
   ru: [Исключения],
   zh: [异常],
-), offset: whole)
+))
 <getting-started-exceptions>
 
-#tr((
+#tr(
 en: [
   Exceptions, and interrupts, are a hardware mechanism by which the
   processor handles asynchronous events and fatal errors (e.g.~executing
@@ -36,10 +37,10 @@ ru: [
 ],
 zh: [
   异常和中断，是处理器用来处理异步事件和致命错误(e.g.~执行一个无效的指令)的一种硬件机制。异常意味着抢占并涉及到异常处理程序，即响应触发事件的信号的子程序。
-]))
+])
 
 #let ln_ex = link("https://docs.rs/cortex-m-rt-macros/latest/cortex_m_rt_macros/attr.exception.html")[`exception`]
-#tr((
+#tr(
 en: [
   The `cortex-m-rt` crate provides an #ln_ex attribute to declare exception handlers.
 ],
@@ -55,23 +56,23 @@ ru: [
 ],
 zh: [
   `cortex-m-rt` crate提供了一个 #ln_ex 属性去声明异常处理程序。
-]))
+])
 
 #raw(block: true, lang: "rust",
-"// " + ts((
+"// " + ts(
     en: "Exception handler for the SysTick (System Timer) exception",
     de: "Ausnahmebehandlungsroutine fuer die SysTick-Ausnahme (System-Timer)",
     ja: "SysTick（システムタイマ）例外のための例外ハンドラ",
     ru: "Обработчик исключения для SysTick (системного таймера)",
     zh: "SysTick (System计时器)异常的异常处理函数",
-  )) + "
+  ) + "
 #[exception]
 fn SysTick() {
     // ..
 }
 ")
 
-#tr((
+#tr(
 en: [
   Other than the `exception` attribute exception handlers look like plain
   functions but there's one more difference: `exception` handlers can
@@ -101,9 +102,9 @@ zh: [
   属性，异常处理函数看起来和普通函数一样，但是有一个很大的不同:
   `exception` 处理函数 _不能_ 被软件调用。在先前的例子中，语句
   `SysTick();` 将会导致一个编译错误。
-]))
+])
 
-#tr((
+#tr(
 en: [
   This behavior is pretty much intended and it's required to provide a
   feature: `static mut` variables declared _inside_ `exception`
@@ -127,25 +128,25 @@ ru: [
 zh: [
   这么做是有目的的，因为异常处理函数必须具有一个特性:
   在异常处理函数中被声明为`static mut`的变量能被安全(safe)地使用。
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#[exception]
 fn SysTick() {
     static mut COUNT: u32 = 0;
-    // " + ts((
+    // " + ts(
         en: "`COUNT` has transformed to type `&mut u32` and it's safe to use",
         de: "`COUNT` wurde in den Typ `&mut u32` umgewandelt und ist sicher in der 
     // Verwendung.",
         ja: "`COUNT`は`&mut u32`の型をもっており、その利用は安全です",
         ru: "`COUNT` превратилась в тип `&mut u32`, и её безопасно использовать",
         zh: "`COUNT` 被转换到了 `&mut u32` 类型且它用起来是安全的",
-      )) + "
+      ) + "
     *COUNT += 1;
 ")
 
 #let url_re = "https://en.wikipedia.org/wiki/Reentrancy_(computing)"
-#tr((
+#tr(
 en: [
   As you may know, using `static mut` variables in a function makes it
   #link(url_re)[_non-reentrant_].
@@ -177,9 +178,9 @@ ru: [
 ],
 zh: [
   就像你可能已经知道的那样，在一个函数里使用`static mut`变量，会让函数变成#link(url_re)[_非可重入函数(non-reentrancy)_]。从多个异常/中断处理函数，或者从`main`函数和多个异常/中断处理函数中，直接或者间接地调用一个非可重入(non-reentrancy)函数是未定义的行为。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Safe Rust must never result in undefined behavior so non-reentrant
   functions must be marked as `unsafe`. Yet I just told that `exception`
@@ -220,9 +221,9 @@ zh: [
   安全的Rust不能导致未定义的行为出现，所以非可重入函数必须被标记为
   `unsafe`。然而，我刚说了`exception`处理函数能安全地使用`static mut`变量。这怎么可能？因为`exception`处理函数
   _不_ 能被软件调用因此重入(reentrancy)不会发生，所以这才变得可能。
-]))
+])
 
-#tr((
+#tr(
 en: [
   As a result, in the context of exception handlers in embedded systems,
   the absence of concurrent invocations of the same handler ensures that
@@ -240,9 +241,9 @@ ru: [
   системах отсутствие параллельных вызовов одного и того же обработчика
   гарантирует отсутствие проблем с реентерабельностью, даже если
   обработчик использует изменяемые статические переменные.
-]))
+])
 
-#tr((
+#tr(
 en: [
   In a multicore system, where multiple processor cores are executing code
   concurrently, the potential for reentrancy issues becomes relevant
@@ -282,10 +283,10 @@ ru: [
   между ядрами. Обычно для этого используют такие техники, как блокировки,
   семафоры или атомарные операции, чтобы предотвратить гонки данных и
   сохранить целостность данных.
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   Note that the `exception` attribute transforms definitions of static
   variables inside the function by wrapping them into `unsafe` blocks and
@@ -313,18 +314,18 @@ zh: [
   注意，`exception`属性，通过将静态变量封装进`unsafe`块中并为我们提供了名字相同的，类型为
   `&mut` 的，合适的新变量，转换了函数中静态变量的定义。因此我们可以通过
   `*` 解引用访问变量的值而不需要将它们打包进一个 `unsafe` 块中。
-]))
+])
 ]
 
-= #tr((
+= #tr(
   en: [A complete example],
   de: [Ein vollständiges Beispiel],
   ja: [完全な例],
   ru: [Полный пример],
   zh: [一个完整的例子],
-))
+)
 
-#tr((
+#tr(
 en: [
   Here's an example that uses the system timer to raise a `SysTick`
   exception roughly every second. The `SysTick` exception handler keeps
@@ -355,10 +356,10 @@ zh: [
   异常。异常处理函数使用 `COUNT`
   变量追踪它自己被调用了多少次，然后使用半主机模式(semihosting)打印
   `COUNT` 的值到主机控制台上。
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE*: You can run this example on any Cortex-M device; you can
   also run it on QEMU
@@ -376,7 +377,7 @@ ru: [
 ],
 zh: [
   *注意*: 你能在任何Cortex-M设备上运行这个例子;你也能在QEMU运行它。
-]))
+])
 ]
 
 #raw(block: true, lang: "rust",
@@ -400,23 +401,23 @@ fn main() -> ! {
     let p = cortex_m::Peripherals::take().unwrap();
     let mut syst = p.SYST;
 
-    // " + ts((
+    // " + ts(
         en: "configures the system timer to trigger a SysTick exception every second",
         de: "konfiguriert den System-Timer so, dass er jede Sekunde eine SysTick-
     // Exception ausloest",
         ja: "毎秒SysTick例外を起こすためのシステムタイマを設定します",
         ru: "настраивает системный таймер так, чтобы он вызывал исключение SysTick каждую секунду",
         zh: "配置系统的计时器每秒去触发一个SysTick异常",
-      )) + "
+      ) + "
     syst.set_clock_source(SystClkSource::Core);
-    // " + ts((
+    // " + ts(
         en: "this is configured for the LM3S6965 which has a default CPU clock of 12 MHz",
         de: "Dies ist für den LM3S6965 konfiguriert, der einen Standard-CPU-Takt von 
     // 12 MHz hat",
         ja: "デフォルトのCPUクロックが12MHzのLM3S6965向けの設定です",
         ru: "это настроено для LM3S6965, у которого тактовая частота ЦП по умолчанию 12 МГц",
         zh: "这是关于LM3S6965的配置，其有一个12MHz的默认CPU时钟",
-      )) + "
+      ) + "
     syst.set_reload(12_000_000);
     syst.clear_current();
     syst.enable_counter();
@@ -432,13 +433,13 @@ fn SysTick() {
 
     *COUNT += 1;
 
-    // " + ts((
+    // " + ts(
         en: "Lazy initialization",
         de: "Verzoegerte Initialisierung",
         ja: "遅延初期化",
         ru: "Ленивая инициализация",
         zh: "惰性初始化(Lazy initialization)",
-      )) + "
+      ) + "
     if STDOUT.is_none() {
         *STDOUT = hio::hstdout().ok();
     }
@@ -447,7 +448,7 @@ fn SysTick() {
         write!(hstdout, \"{}\", *COUNT).ok();
     }
 
-    // " + ts((
+    // " + ts(
         en: "IMPORTANT omit this `if` block if running on real hardware or your
     // debugger will end in an inconsistent state",
         de: "WICHTIG: Lassen Sie diesen `if`-Block weg, wenn Sie das Programm auf 
@@ -459,15 +460,15 @@ fn SysTick() {
     // отладчик окажется в несогласованном состоянии",
         zh: "重要信息 如果运行在真正的硬件上，去掉这个 `if` 块，
     // 否则你的调试器将会以一种不一致的状态结束"
-      )) + "
+      ) + "
     if *COUNT == 9 {
-        // " + ts((
+        // " + ts(
             en: "This will terminate the QEMU process",
             de: "Dies beendet den QEMU-Prozess.",
             ja: "QEMUプロセスを終了します",
             ru: "Это завершит процесс QEMU",
             zh: "这将终结QEMU进程",
-          )) + "
+          ) + "
         debug::exit(debug::EXIT_SUCCESS);
     }
 }
@@ -491,7 +492,7 @@ $ cargo run --release
 123456789
 ```
 
-#tr((
+#tr(
 en: [
   If you run this on the Discovery board you'll see the output on the
   OpenOCD console. Also, the program will _not_ stop when the count
@@ -513,17 +514,17 @@ ru: [
 ],
 zh: [
   如果你在Discovery开发板上运行这个例子，你将会在OpenOCD控制台上看到输出。还有，当计数到达9的时候，程序将 _会_ 停止。
-]))
+])
 
-= #tr((
+= #tr(
   en: [The default exception handler],
   de: [Der Standard-Exception-Handler],
   ja: [デフォルト例外ハンドラ],
   ru: [Обработчик исключений по умолчанию],
   zh: [默认异常处理函数],
-))
+)
 
-#tr((
+#tr(
 en: [
   What the `exception` attribute actually does is _override_ the
   default exception handler for a specific exception. If you don't
@@ -552,7 +553,7 @@ zh: [
   `exception` 属性真正做的是，_覆盖_
   了一个特定异常的默认异常处理函数。如果你不覆盖一个特定异常的处理函数，它将会被
   `DefaultHandler` 函数处理，其默认的是:
-]))
+])
 
 ```rust
 fn DefaultHandler() {
@@ -560,7 +561,7 @@ fn DefaultHandler() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   This function is provided by the `cortex-m-rt` crate and marked as
   `#[no_mangle]` so you can put a breakpoint on "DefaultHandler" and catch
@@ -584,9 +585,9 @@ ru: [
 zh: [
   这个函数是 `cortex-m-rt` crate提供的，且被标记为 `#[no_mangle]`
   因此你能在 "DefaultHandler" 上放置一个断点并捕获 _unhandled_ 异常。
-]))
+])
 
-#tr((
+#tr(
 en: [
   It's possible to override this `DefaultHandler` using the `exception`
   attribute:
@@ -603,22 +604,22 @@ ru: [
 ],
 zh: [
   可以使用 `exception` 属性覆盖这个 `DefaultHandler`:
-]))
+])
 
 #raw(block: true, lang: "rust",
 "#[exception]
 fn DefaultHandler(irqn: i16) {
-    // " + ts((
+    // " + ts(
         en: "custom default handler",
         de: "benutzerdefinierter Standard-Handler",
         ja: "カスタムデフォルトハンドラ",
         ru: "пользовательский обработчик по умолчанию",
         zh: "自定义默认处理函数",
-      )) +  "
+      ) +  "
 }
 ")
 
-#tr((
+#tr(
 en: [
   The `irqn` argument indicates which exception is being serviced. A
   negative value indicates that a Cortex-M exception is being serviced;
@@ -644,17 +645,17 @@ ru: [
 ],
 zh: [
   `irqn` 参数指出了被服务的是哪个异常。一个负数值指出了被服务的是一个Cortex-M异常;0或者一个正数值指出了被服务的是一个设备特定的异常，也就是中断。
-]))
+])
 
-= #tr((
+= #tr(
   en: [The hard fault handler],
   de: [Der "Schwere Fehler"-Handler],
   ja: [ハードフォールトハンドラ],
   ru: [Обработчик Hard Fault],
   zh: [硬错误(Hard Fault)处理函数],
-))
+)
 
-#tr((
+#tr(
 en: [
   The `HardFault` exception is a bit special. This exception is fired when
   the program enters an invalid state so its handler can _not_ return
@@ -688,9 +689,9 @@ zh: [
   _不能_ 返回，因为这么做可能导致一个未定义的行为。在用户定义的
   `HardFault`
   处理函数被调用之前，运行时crate还做了一些工作以改进调试功能。
-]))
+])
 
-#tr((
+#tr(
 en: [
   The result is that the `HardFault` handler must have the following
   signature: `fn(&ExceptionFrame) -> !`. The argument of the handler is a
@@ -721,9 +722,9 @@ ru: [
 zh: [
   结果是，`HardFault`处理函数必须有下列的签名: `fn(&ExceptionFrame) -> !`
   。处理函数的参数是一个指针，它指向被异常推入栈中的寄存器。这些寄存器是异常被触发那刻，处理器状态的一个记录，能被用来分析一个硬错误。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Here's an example that performs an illegal operation: a read to a
   nonexistent memory location.
@@ -741,10 +742,10 @@ ru: [
 ],
 zh: [
   这里有个执行不合法操作的案例: 读取一个不存在的存储位置。
-]))
+])
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE*: This program won't work, i.e.~it won't crash, on QEMU
   because `qemu-system-arm -machine lm3s6965evb` doesn't check memory
@@ -771,7 +772,7 @@ zh: [
   *注意*: 这个程序在QEMU上不能起作用，i.e.~它不会崩溃，因为
   `qemu-system-arm -machine lm3s6965evb`
   不对读取存储的操作进行检查，且读取无效存储时将会开心地返回 `0`。
-]))
+])
 ]
 
 
@@ -789,13 +790,13 @@ use cortex_m_semihosting::hio;
 
 #[entry]
 fn main() -> ! {
-    // " + ts((
+    // " + ts(
         en: "read a nonexistent memory location",
         de: "liest einen nicht existierenden Speicherbereich",
         ja: "存在しないメモリ位置を読み込みます",
         ru: "читаем несуществующую область памяти",
         zh: "读取一个无效的存储位置",
-      )) + "
+      ) + "
     unsafe {
         ptr::read_volatile(0x3FFF_0000 as *const u32);
     }
@@ -813,7 +814,7 @@ fn HardFault(ef: &ExceptionFrame) -> ! {
 }
 ")
 
-#tr((
+#tr(
 en: [
   The `HardFault` handler prints the `ExceptionFrame` value. If you run
   this you'll see something like this on the OpenOCD console.
@@ -833,7 +834,7 @@ ru: [
 ],
 zh: [
   `HardFault`处理函数打印了`ExceptionFrame`值。如果你运行这个，你将会看到下面的东西打印到OpenOCD控制台上。
-]))
+])
 
 ```text
 $ openocd
@@ -850,7 +851,7 @@ ExceptionFrame {
 }
 ```
 
-#tr((
+#tr(
 en: [
   The `pc` value is the value of the Program Counter at the time of the
   exception and it points to the instruction that triggered the exception.
@@ -869,9 +870,9 @@ ru: [
 ],
 zh: [
   `pc`值是异常时程序计数器(Program Counter)的值，它指向触发了异常的指令。
-]))
+])
 
-#tr((
+#tr(
 en: [
   If you look at the disassembly of the program:
 ],
@@ -886,7 +887,7 @@ ru: [
 ],
 zh: [
   如果你看向程序的反汇编:
-]))
+])
 
 ```text
 $ cargo objdump --bin app --release -- -d --no-show-raw-insn --print-imm-hex
@@ -898,7 +899,7 @@ ResetTrampoline:
  800094c:       b       #-0x4 <ResetTrampoline+0xa>
 ```
 
-#tr((
+#tr(
 en: [
   You can lookup the value of the program counter `0x0800094a` in the
   disassembly. You'll see that a load operation (`ldr r0, [r0]` ) caused
@@ -929,4 +930,4 @@ ru: [
 zh: [
   你可以在反汇编中搜索程序计数器`0x0800094a`的值。你将会看到一个读取操作(`ldr r0, [r0]`)导致了异常。`ExceptionFrame`的`r0`字段将告诉你，那时寄存器`r0`的值是`0x3fff_fffe`
   。
-]))
+])

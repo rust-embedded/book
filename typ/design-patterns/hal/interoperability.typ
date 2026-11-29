@@ -1,21 +1,22 @@
 #import "../../config.typ": *
 
-#h1((en: [Interoperability],
+#h1((
+  en: [Interoperability],
   de: [Interoperabilität],
   ru: [Совместимость],
   zh: [互用性],
-), offset: whole*2)
+))
 <hal-interoperability>
 
-= #tr((
+= #tr(
   en: [Wrapper types provide a destructor method],
   de: [Wrapper-Typen stellen eine Destruktor-Methode bereit],
   ru: [Типы-обёртки предоставляют метод деструктора],
   zh: [封装类型提供一个析构方法],
-)) (C-FREE)
+) (C-FREE)
 <c-free>
 
-#tr((
+#tr(
 en: [
   Any non-`Copy` wrapper type provided by the HAL should provide a `free`
   method that consumes the wrapper and returns back the raw peripheral
@@ -34,9 +35,9 @@ ru: [
 ],
 zh: [
   任何由HAL提供的非`Copy`封装类型应该提供一个`free`方法，这个方法消费封装类且返回最初生成它的外设(可能是其它对象)。
-]))
+])
 
-#tr((
+#tr(
 en: [
   The method should shut down and reset the peripheral if necessary.
   Calling `new` with the raw peripheral returned by `free` should not fail
@@ -55,9 +56,9 @@ ru: [
 ],
 zh: [
   如果有必要，方法应该关闭和重置外设。使用由`free`返回的原始外设去调用`new`不应该由于设备的意外状态而失败，
-]))
+])
 
-#tr((
+#tr(
 en: [
   If the HAL type requires other non-`Copy` objects to be constructed (for
   example I/O pins), any such object should be released and returned by
@@ -78,9 +79,9 @@ ru: [
 zh: [
   如果HAL类型要求构造其它的非`Copy`对象(比如 I/O
   管脚)，任何这样的对象应该也由`free`返回和释放。在这种情况下`free`应该返回一个元组。
-]))
+])
 
-#tr((
+#tr(
 en: [
   For example:
 ],
@@ -92,7 +93,7 @@ ru: [
 ],
 zh: [
   比如:
-]))
+])
 
 ```rust
 # pub struct TIMER0;
@@ -109,16 +110,16 @@ impl Timer {
 }
 ```
 
-= #tr((
+= #tr(
   en: [HALs reexport their register access crate],
   de: [HALs exportieren ihr Registerzugriffs-Crate erneut],
   ru: [HAL реэкспортируют свой крейт доступа к регистрам],
   zh: [HALs重新导出它们的寄存器访问crate],
-)) (C-REEXPORT-PAC)
+) (C-REEXPORT-PAC)
 <c-reexport-pac>
 
 #let ln_svd2rust = link("https://github.com/rust-embedded/svd2rust")[svd2rust]
-#tr((
+#tr(
 en: [
   HALs can be written on top of #ln_svd2rust;-generated
   PACs, or on top of other crates that provide raw register access. HALs
@@ -141,9 +142,9 @@ ru: [
 zh: [
   可以在#ln_svd2rust;生成的PACs之上，或在其它纯寄存器访问的crates之上编写HALs。HALs需要在crate
   root中重新导出它们所基于的寄存器访问crate
-]))
+])
 
-#tr((
+#tr(
 en: [
   A PAC should be reexported under the name `pac`, regardless of the
   actual name of the crate, as the name of the HAL should already make it
@@ -161,18 +162,18 @@ ru: [
 ],
 zh: [
   一个PAC应该被重新导出在`pac`名下，无论这个crate实际的名字是什么，因为HAL的名字应该已经明确了正被访问的是什么PAC
-]))
+])
 
-= #tr((
+= #tr(
   en: [Types implement the `embedded-hal` traits],
   de: [Typen implementieren die `embedded-hal`-Traits],
   ru: [Типы реализуют трейты `embedded-hal`],
   zh: [类型实现`embedded-hal` traits],
-)) (C-HAL-TRAITS)
+) (C-HAL-TRAITS)
 <c-hal-traits>
 
 #let ln_hal = link("https://github.com/rust-embedded/embedded-hal")[`embedded-hal`]
-#tr((
+#tr(
 en: [
   Types provided by the HAL should implement all applicable traits
   provided by the #ln_hal crate.
@@ -188,9 +189,9 @@ ru: [
 ],
 zh: [
   HAL提供的类型应该实现所有的由#ln_hal crate提供的能用的traits。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Multiple traits may be implemented for the same type.
 ],
@@ -202,4 +203,4 @@ ru: [
 ],
 zh: [
   同个类型可能实现多个traits。
-]))
+])

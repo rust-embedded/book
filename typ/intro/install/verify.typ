@@ -1,14 +1,15 @@
 #import "../../config.typ": *
 
-#h1((en: [Verify Installation],
+#h1((
+  en: [Verify Installation],
   de: [Die Installation überprüfen],
   ja: [インストールの確認],
   ru: [Проверка установки],
-  zh: [安装验证],
-), offset: whole*2)
+  zh: [安装验证]
+))
 <verify-installation>
 
-#tr((
+#tr(
 en: [
   In this section we check that some of the required tools / drivers have
   been correctly installed and configured.
@@ -26,9 +27,9 @@ ru: [
 ],
 zh: [
   在这个章节中我们将检查工具和驱动是否已经被正确地安装和配置了。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Connect your laptop / PC to the discovery board using a Mini-USB USB
   cable. The discovery board has two USB connectors; use the one labeled
@@ -53,9 +54,9 @@ ru: [
 ],
 zh: [
   使用一个micro USB线缆将你的笔记本/个人电脑连接到discovery开发板上。discovery开发板有两个USB连接器；使用标记着"USB ST-LINK"的那个，它位于开发板边缘的中间位置。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Also check that the ST-LINK header is populated. See the picture below;
   the ST-LINK header is highlighted.
@@ -73,9 +74,9 @@ ru: [
 ],
 zh: [
   也要检查下ST-LINK的短路帽是否被安装了。看下面的图；ST-LINK短路帽用红色圈起来了。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Now run the following command:
 ],
@@ -90,14 +91,14 @@ ru: [
 ],
 zh: [
   现在运行下面的命令:
-]))
+])
 
 ```console
 openocd -f interface/stlink.cfg -f target/stm32f3x.cfg
 ```
 
 #quote(block: true)[
-#tr((
+#tr(
 en: [
   *NOTE*: Old versions of openocd, including the 0.10.0 release
   from 2017, do not contain the new (and preferable)
@@ -121,10 +122,10 @@ zh: [
   *注意*: 旧版的openocd, 包括从2017发布的0.10.0,
   不包含新的(且更适合的)`interface/stlink.cfg`文件；
   你需要使用`interface/stlink-v2.cfg` 或者 `interface/stlink-v2-1.cfg`。
-]))
+])
 ]
 
-#tr((
+#tr(
 en: [
   You should get the following output and the program should block the
   console:
@@ -142,7 +143,7 @@ ru: [
 ],
 zh: [
   你应该看到了下面的输出，且程序应该阻塞住了控制台:
-]))
+])
 
 ```text
 Open On-Chip Debugger 0.10.0
@@ -163,7 +164,7 @@ Info : Target voltage: 2.919881
 Info : stm32f3x.cpu: hardware has 6 breakpoints, 4 watchpoints
 ```
 
-#tr((
+#tr(
 en: [
   The contents may not match exactly but you should get the last line
   about breakpoints and watchpoints. If you got it then terminate the
@@ -186,9 +187,9 @@ ru: [
 ],
 zh: [
   内容可能并不是一模一样，但是在最后一行，你应该看到了breakpoints和watchpoints，如果你看到了，那就终止OpenOCD进程然后进入#link(<getting-started>)[下个章节]
-]))
+])
 
-#tr((
+#tr(
 en: [
   If you didn't get the "breakpoints" line then try one of the following
   commands.
@@ -205,7 +206,7 @@ ru: [
 ],
 zh: [
   如果你没看到"breakpoints"这行，尝试下下列命令中的某一个命令。
-]))
+])
 
 ```console
 openocd -f interface/stlink-v2.cfg -f target/stm32f3x.cfg
@@ -215,7 +216,7 @@ openocd -f interface/stlink-v2.cfg -f target/stm32f3x.cfg
 openocd -f interface/stlink-v2-1.cfg -f target/stm32f3x.cfg
 ```
 
-#tr((
+#tr(
 en: [
   If one of those commands works it means you got an old hardware revision
   of the discovery board. That won't be a problem but commit that fact to
@@ -242,9 +243,9 @@ ja: [
 ],
 zh: [
   如果这些命令的某条起作用了，那意味着你使用的discovery开发板是一个旧的版本。那也不成问题，但是你要记住这件事，因为随后你的配置可能有点不同。你可以移到#link(<getting-started>)[下个章节]了。
-]))
+])
 
-#tr((
+#tr(
 en: [
   If none of the commands work as a normal user then try to run them with
   root permission (e.g.~`sudo openocd ..`). If the commands do work with
@@ -269,10 +270,10 @@ ja: [
 ],
 zh: [
   如果这些命令在普通用户模式下都没用，尝试下使用root模式运行它们(e.g.~`sudo openocd ..`)。如果命令在root模式下起作用，需要检查下#link(<linux-udev-rules>)[udev rules]是否被正确地设置了。
-]))
+])
 
 #let url_issues = "https://github.com/rust-embedded/book/issues"
-#tr((
+#tr(
 en: [
   If you have reached this point and OpenOCD is not working please open
   #link(url_issues)[an issue] and
@@ -293,4 +294,4 @@ ja: [
 ],
 zh: [
   如果这些都试了，OpenOCD还不工作，请打开一个#link(url_issues)[issue]，我们将帮助你！
-]))
+])

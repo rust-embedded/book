@@ -1,13 +1,14 @@
 #import "../../config.typ": *
 
-#h1((en: [HAL Design Patterns Checklist],
+#h1((
+  en: [HAL Design Patterns Checklist],
   de: [Checkliste HAL-Design-Muster],
   ru: [Чек-лист паттернов проектирования HAL],
   zh: [HAL设计检查清单],
-), offset: whole*2)
+))
 <hal-checklist>
 
-#tr((
+#tr(
 en: [
   *Naming* (_crate aligns with Rust naming conventions_)
     - ☐ The crate is named appropriately (#link(<c-crate-name>)[C-CRATE-NAME])
@@ -74,4 +75,4 @@ zh: [
     - ☐ Pin类型默认是零大小类型 (#link(<c-zst-pin>)[C-ZST-PIN])
     - ☐ Pin类型提供擦除管脚和端口的方法 (#link(<c-erased-pin>)[C-ERASED-PIN])
     - ☐ Pin状态应该被编码为类型参数 (#link(<hal-gpio>)[C-PIN-STATE])
-]))
+])

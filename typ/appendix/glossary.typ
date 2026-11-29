@@ -1,12 +1,13 @@
 #import "../config.typ": *
 
-#h1((en: [Appendix A: Glossary],
+#h1((
+  en: [Appendix A: Glossary],
   de: [Anhang A: Glossar],
   ru: [Приложение A: Глоссарий],
   zh: [附录A: 词汇表],
 ))
 
-#tr((
+#tr(
 en: [
   The embedded ecosystem is full of different protocols, hardware
   components and vendor-specific things that use their own terms and
@@ -27,12 +28,12 @@ ru: [
 ],
 zh: [
   嵌入式生态系统中充满了不同的协议，硬件组件，还有许多与生产商相关的东西，它们都使用自己的缩写和项目名。这个词汇表尝试列出它们以便更好理解它们。
-]))
+])
 
 *BSP*
 
 #let url_bspvideo = "https://youtu.be/vLYit_HHPaY"
-#tr((
+#tr(
 en: [
   A Board Support Crate provides a high level interface configured for a
   specific board. It usually depends on a #link(<glossary-hal>)[HAL] crate. There
@@ -60,11 +61,11 @@ zh: [
   板级支持的Crate(Board Support
   Crate)提供为某个特定板子配置的高级接口。它通常依赖一个#link(<glossary-hal>)[HAL]
   crate 。在#link(<memory-mapped-registers>)[存储映射的寄存器那页]有更多细节的描述或者看#link(url_bspvideo)[这个视频]来获取一个更广泛的概述。
-]))
+])
 
 *FPU*
 
-#tr((
+#tr(
 en: [
   Floating-point Unit. A 'math processor' running only operations on
   floating-point numbers.
@@ -80,13 +81,13 @@ ru: [
 ],
 zh: [
   浮点单元(Floating-Point Unit)。一个只运行在浮点数上的'数学处理器'。
-]))
+])
 
 *HAL* <glossary-hal>
 
 #let ln_hal = link("https://crates.io/crates/embedded-hal")[`embedded-hal`]
 #let url_hal_video = "https://youtu.be/vLYit_HHPaY"
-#tr((
+#tr(
 en: [
   A Hardware Abstraction Layer crate provides a developer friendly
   interface to a microcontroller's features and peripherals. It is usually
@@ -121,12 +122,12 @@ zh: [
   crate为微控制器的功能和外设提供一个开发者友好的接口。它通常在#link(<glossary-pac>)[Peripheral Access Crate (PAC)]之上被实现。它可能也会实现来自#ln_hal
   crate的traits
   。在#link(<memory-mapped-registers>)[存储映射的寄存器那页]上有更多的细节或者看#link(url_hal_video)[这个视频]获取一个更广泛的概述。
-]))
+])
 
 *I2C*
 
 #let wiki_i2c = "https://en.wikipedia.org/wiki/I2c"
-#tr((
+#tr(
 en: [
   Sometimes referred to as `I²C` or Inter-IC. It is a protocol meant for
   hardware communication within a single integrated circuit.
@@ -146,13 +147,13 @@ ru: [
 zh: [
   有时又被称为 `I²C` 或者 Intere-IC
   。它是一种用于在单个集成电路中进行硬件通信的协议。看#link(wiki_i2c)[这里]来获取更多细节。
-]))
+])
 
 *PAC* <glossary-pac>
 
 #let ln_svd2rust = link("https://github.com/rust-embedded/svd2rust/")[svd2rust]
 #let url_pacvideo = "https://youtu.be/vLYit_HHPaY"
-#tr((
+#tr(
 en: [
   A Peripheral Access Crate provides access to a microcontroller's
   peripherals. It is one of the lower level crates and is usually
@@ -189,12 +190,12 @@ ru: [
 zh: [
   一个外设访问 Crate (Peripheral Access
   Crate)提供了对一个微控制器的外设的访问。它是一个底层的crates且通常从提供的#link(<glossary-svd>)[SVD]被直接生成，经常使用#ln_svd2rust。#link(<glossary-hal>)[硬件抽象层]应该依赖这个crate。在#link(<memory-mapped-registers>)[存储映射的寄存器那页]有更细节的描述或者看#link(url_pacvideo)[这个视频]获取一个更广泛的概述。
-]))
+])
 
 *SPI*
 
 #let wiki_spi = "https://en.wikipedia.org/wiki/Serial_peripheral_interface"
-#tr((
+#tr(
 en: [
   Serial Peripheral Interface.
   See #link(wiki_spi)[here] for more information.
@@ -209,12 +210,12 @@ ru: [
 ],
 zh: [
   串行外设接口。看#link(wiki_spi)[这里]获取更多信息。
-]))
+])
 
 *SVD* <glossary-svd>
 
 #let url_svd = "https://www.keil.com/pack/doc/CMSIS/SVD/html/index.html"
-#tr((
+#tr(
 en: [
   System View Description is an XML file format used to describe the
   programmers view of a microcontroller device. You can read more about it
@@ -235,12 +236,12 @@ ru: [
 zh: [
   系统视图描述文件(System View
   Description)是一个XML文件格式，以程序员视角来描述一个微控制器设备。你能在#link(url_svd)[the ARM CMSIS documentation site]上获取更多信息。
-]))
+])
 
 *UART*
 
 #let wiki_uart = "https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter"
-#tr((
+#tr(
 en: [
   Universal asynchronous receiver-transmitter.
   See #link(wiki_uart)[here] for more information.
@@ -255,12 +256,12 @@ ru: [
 ],
 zh: [
   通用异步收发器。看#link(wiki_uart)[这里]获取更多信息。
-]))
+])
 
 *USART*
 
 #let wiki_usart = "https://en.wikipedia.org/wiki/Universal_synchronous_and_asynchronous_receiver-transmitter"
-#tr((
+#tr(
 en: [
   Universal synchronous and asynchronous receiver-transmitter.
   See #link(wiki_usart)[here] for more information.
@@ -276,4 +277,4 @@ ru: [
 ],
 zh: [
   通用同步异步收发器。看#link(wiki_usart)[这里]获取更多信息。
-]))
+])

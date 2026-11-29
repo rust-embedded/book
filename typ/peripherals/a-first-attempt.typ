@@ -1,22 +1,23 @@
 #import "../config.typ": *
 
-#h1((en: [A First Attempt],
+#h1((
+  en: [A First Attempt],
   de: [Ein erster Versuch in Rust],
   ja: [最初の試み],
   ru: [Первая попытка],
   zh: [Rust尝鲜],
-), offset: whole)
+))
 
-= #tr((
+= #tr(
   en: [The Registers],
   de: [Die Register],
   ja: [レジスタ],
   ru: [Регистры],
   zh: [寄存器],
-))
+)
 
 #let url_arm = "http://infocenter.arm.com/help/topic/com.arm.doc.dui0553a/Babieigh.html"
-#tr((
+#tr(
 en: [
   Let's look at the 'SysTick' peripheral - a simple timer which comes with
   every Cortex-M processor core. Typically you'll be looking these up in
@@ -54,13 +55,14 @@ zh: [
   让我们看下 'SysTick' 外设 -
   一个简单的计时器，它存在于每个Cortex-M处理器内核中。通常你能在芯片厂商的数据手册或者_技术参考手册_中看到它们，但是下面的例子对所有ARM
   Cortex-M核心都是通用的，让我们看下#link(url_arm)[ARM参考手册]。我们能看到这里有四个寄存器:
-]))
+])
 
-#let _32bits = tr((
+#let _32bits = tr(
   en: [32 bits],
   ja: [32ビット],
   ru: [32 бита],
-), default: [32 bits])
+  default: [32 bits]
+)
 
 #figure(
   kind: table,
@@ -68,83 +70,83 @@ zh: [
     columns: 4,
     align: (auto,auto,auto,auto,),
     table.header(
-      tr((
+      tr(
         en: [Offset],
         de: [Offset],
         ja: [オフセット],
         ru: [Смещение],
         zh: [Offset],
-      )),
-      tr((
+      ),
+      tr(
         en: [Name],
         de: [Name],
         ja: [名前],
         ru: [Имя],
         zh: [Name],
-      )),
-      tr((
+      ),
+      tr(
         en: [Description],
         de: [Beschreibung],
         ja: [説明],
         ru: [Описание],
         zh: [Description],
-      )),
-      tr((
+      ),
+      tr(
         en: [Width],
         de: [Breite],
         ja: [幅],
         ru: [Ширина],
         zh: [Width],
-      )),
+      ),
     ),
     [0x00], [SYST_CSR],
-    tr((
+    tr(
       en: [Control and Status Register],
       de: [Steuerung und Status Register],
       ja: [制御およびステータスレジスタ],
       ru: [Регистр управления и состояния],
       zh: [控制和状态寄存器],
-    )),
+    ),
     _32bits,
     [0x04], [SYST_RVR],
-    tr((
+    tr(
       en: [Reload Value Register],
       de: [Wert-Register neu laden],
       ja: [リロード値レジスタ],
       ru: [Регистр перезагрузочного значения],
       zh: [重装载值寄存器],
-    )),
+    ),
     _32bits,
     [0x08], [SYST_CVR],
-    tr((
+    tr(
       en: [Current Value Register],
       de: [Register für den aktuellen Wert],
       ja: [現在値レジスタ],
       ru: [Регистр текущего значения],
       zh: [当前值寄存器],
-    )),
+    ),
     _32bits,
     [0x0C], [SYST_CALIB],
-    tr((
+    tr(
       en: [Calibration Value Register],
       de: [Kalibrierwert-Register],
       ja: [キャリブレーション値レジスタ],
       ru: [Регистр калибровочного значения],
       zh: [校准值寄存器],
-    )),
+    ),
     _32bits,
   )
 )
 
-= #tr((
+= #tr(
   en: [The C Approach],
   de: [Der C-Ansatz],
   ja: [Cアプローチ],
   ru: [Подход C],
   zh: [C语言风格的方法(The C Approach)],
-))
+)
 
-#tr((
+#tr(
 en: [
   In Rust, we can represent a collection of registers in exactly the same
   way as we do in C - with a `struct`.
@@ -162,7 +164,7 @@ ru: [
 ],
 zh: [
   在Rust中，我们可以像C语言一样，用一个 `struct` 表示一组寄存器。
-]))
+])
 
 ```rust
 #[repr(C)]
@@ -174,7 +176,7 @@ struct SysTick {
 }
 ```
 
-#tr((
+#tr(
 en: [
   The qualifier `#[repr(C)]` tells the Rust compiler to lay this structure
   out like a C compiler would. That's very important, as Rust allows
@@ -213,22 +215,22 @@ ru: [
 zh: [
   告诉Rust编译器像C编译器一样去布局这个结构体。这非常重要，因为Rust允许结构体字段被重新排序，而C语言不允许。你可以想象下如果这些字段被编译器悄悄地重新排了序，在调试时会给我们带来多大的麻烦！有了这个限定符，我们就有了与上表对应的四个32位的字段。但当然，这个
   `struct` 本身没什么用处 - 我们需要一个变量。
-]))
+])
 
 ```rust
 let systick = 0xE000_E010 as *mut SysTick;
 let time = unsafe { (*systick).cvr };
 ```
 
-= #tr((
+= #tr(
   en: [Volatile Accesses],
   de: [Volatile-Zugriffe],
   ja: [volatileアクセス],
   ru: [Летучие (volatile) обращения],
   zh: [volatile访问(Volatile Accesses)],
-))
+)
 
-#tr((
+#tr(
 en: [
   Now, there are a couple of problems with the approach above.
   + We have to use unsafe every time we want to access our Peripheral.
@@ -271,9 +273,9 @@ zh: [
   + 无法指定哪个寄存器是只读的或者读写的。
   + 程序中任何地方的任何一段代码都可以通过这个结构体访问硬件。
   + 最重要的是，实际上它并不能工作。
-]))
+])
 
-#tr((
+#tr(
 en: [
   Now, the problem is that compilers are clever. If you make two writes to
   the same piece of RAM, one after the other, the compiler can notice this
@@ -306,7 +308,7 @@ ru: [
 ],
 zh: [
   现在的问题是编译器很聪明。如果你往RAM同个地方写两次，一个接着一个，编译器会注意到这个行为，且完全跳过第一个写入操作。在C语言中，我们能标记变量为`volatile`去确保每个读或写操作按所想的那样发生。在Rust中，我们将_访问_操作标记为易变的(volatile)，而不是将变量标记为volatile。
-]))
+])
 
 ```rust
 let systick = unsafe { &mut *(0xE000_E010 as *mut SysTick) };
@@ -314,7 +316,7 @@ let time = unsafe { core::ptr::read_volatile(&mut systick.cvr) };
 ```
 
 #let ln_volatile = link("https://crates.io/crates/volatile_register")[`volatile_register`]
-#tr((
+#tr(
 en: [
   So, we've fixed one of our four problems, but now we have even more
   `unsafe` code! Fortunately, there's a third party crate which can help - #ln_volatile.
@@ -336,7 +338,7 @@ zh: [
   这样，我们已经修复了一个问题，但是现在我们有了更多的 `unsafe`
   代码!幸运的是，有个第三方的crate可以帮助到我们 -
   #ln_volatile
-]))
+])
 
 ```rust
 use volatile_register::{RW, RO};
@@ -359,7 +361,7 @@ fn get_time() -> u32 {
 }
 ```
 
-#tr((
+#tr(
 en: [
   Now, the volatile accesses are performed automatically through the
   `read` and `write` methods. It's still `unsafe` to perform writes, but
@@ -390,17 +392,17 @@ zh: [
   现在通过`read`和`write`方法，volatile
   accesses可以被自动执行。执行写操作仍然是 `unsafe`
   的，但是公平地讲，硬件有一堆可变的状态，对于编译器来说没有办法知道是否这些写操作是真正安全的，因此默认就这样是个不错的选择。
-]))
+])
 
-= #tr((
+= #tr(
   en: [The Rusty Wrapper],
   de: [Der Rusty Wrapper],
   ja: [Rustのラッパ],
   ru: [Удобная обёртка на Rust],
   zh: [Rust风格的封装],
-))
+)
 
-#tr((
+#tr(
 en: [
   We need to wrap this `struct` up into a higher-layer API that is safe
   for our users to call. As the driver author, we manually verify the
@@ -430,9 +432,9 @@ ru: [
 ],
 zh: [
   我们需要把这个`struct`封装进一个更高抽象的API中，这个API对于用户来说，可以安全地调用。作为驱动的作者，我们亲手验证不安全的代码是否正确，然后为我们的用户提供一个safe的API，因此用户们不必担心它(让他们相信我们不会出错!)。
-]))
+])
 
-#tr((
+#tr(
 en: [
   One example might be:
 ],
@@ -447,7 +449,7 @@ ru: [
 ],
 zh: [
   有可能可以这样写:
-]))
+])
 
 ```rust
 use volatile_register::{RW, RO};
@@ -487,7 +489,7 @@ pub fn example_usage() -> String {
 }
 ```
 
-#tr((
+#tr(
 en: [
   Now, the problem with this approach is that the following code is
   perfectly acceptable to the compiler:
@@ -505,7 +507,7 @@ ru: [
 ],
 zh: [
   现在，这种方法带来的问题是，下列的代码完全可以被编译器接受:
-]))
+])
 
 ```rust
 fn thread1() {
@@ -519,7 +521,7 @@ fn thread2() {
 }
 ```
 
-#tr((
+#tr(
 en: [
   Our `&mut self` argument to the `set_reload` function checks that there
   are no other references to _that_ particular `SystemTimer` struct,
@@ -558,4 +560,4 @@ ru: [
 zh: [
   虽然 `set_reload` 函数的 `&mut self`
   参数保证了没有引用到其它的`SystemTimer`结构体，但是不能阻止用户去创造第二个`SystemTimer`，其指向同个外设！如果作者足够努力的话，他能发现所有这些'重复的'驱动实例，那么按这种方式写的代码就可以工作，但是一旦代码被散播一段时间，散播给多个模块，驱动，开发者，它会越来越容易触发此类错误。
-]))
+])
