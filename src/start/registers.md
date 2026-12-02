@@ -96,14 +96,14 @@ We've accessed the `PWM0` peripheral in exactly the same way as we accessed the 
 The `read()` function returns an object which gives read-only access to the various sub-fields within this register, as defined by the manufacturer's SVD file for this chip. You can find all the functions available on special `R` return type for this particular register, in this particular peripheral, on this particular chip, in the [tm4c123x documentation][tm4c123x documentation R].
 
 ```rust,ignore
-if pwm.ctl.read().globalsync0().is_set() {
+if pwm.ctl.read().globalsync0().bit_is_set() {
     // Do a thing
 }
 ```
 
 ### Writing
 
-The `write()` function takes a closure with a single argument. Typically we call this `w`. This argument then gives read-write access to the various sub-fields within this register, as defined by the manufacturer's SVD file for this chip. Again, you can find all the functions available on the 'w' for this particular register, in this particular peripheral, on this particular chip, in the [tm4c123x documentation][tm4c123x Documentation W]. Note that all of the sub-fields that we do not set will be set to a default value for us - any existing content in the register will be lost.
+The `write()` function passes a writer, usually called `w`, to the closure. Its [field setters][tm4c123x Documentation W] build the value that will be written to the register. For `PWM0.ctl`, the writer starts from the register's reset value, so fields you leave alone take their reset values. To inspect the current register contents before updating a field, use `modify()` as shown below.
 
 ```rust,ignore
 pwm.ctl.write(|w| w.globalsync0().clear_bit());
