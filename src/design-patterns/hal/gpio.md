@@ -90,7 +90,7 @@ Pins may be configured as input or output with different characteristics
 depending on the chip or family. This state should be encoded in the type system
 to prevent use of pins in incorrect states.
 
-Additional, chip-specific state (eg. drive strength) may also be encoded in this
+Additionally, chip-specific state (eg. drive strength) may also be encoded in this
 way, using additional type parameters.
 
 Methods for changing the pin state should be provided as `into_input` and
