@@ -56,7 +56,14 @@ interrupt which also accesses that variable.
 
 For an example of how this behaviour can cause subtle errors in your code,
 consider an embedded program which counts rising edges of some input signal
-in each one-second period (a frequency counter):
+in each one-second period (a frequency counter).
+
+The examples in this chapter use `set_timer_1hz()` as a placeholder for
+configuring a timer to interrupt once a second. The setup depends on the
+timer and its clock frequency. For a concrete example using the Cortex-M
+system timer, see [the SysTick example](../start/exceptions.md#a-complete-example).
+
+Here is a first attempt at the counter:
 
 ```rust,ignore
 static mut COUNTER: u32 = 0;
