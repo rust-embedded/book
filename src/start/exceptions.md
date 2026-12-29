@@ -5,6 +5,12 @@ handles asynchronous events and fatal errors (e.g. executing an invalid
 instruction). Exceptions imply preemption and involve exception handlers,
 subroutines executed in response to the signal that triggered the event.
 
+Here, an exception is a processor event. For example, the SysTick timer can
+trigger an exception when its counter reaches zero during normal operation.
+This is different from throwing an exception to report an error in software.
+Rust functions typically report recoverable errors by returning a `Result`
+to the caller.
+
 The `cortex-m-rt` crate provides an [`exception`] attribute to declare exception
 handlers.
 
