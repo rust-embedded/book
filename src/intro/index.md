@@ -76,6 +76,9 @@ translation listed here, please open a PR to add it.
 * [Chinese](https://xxchang.github.io/book/)
   ([repository](https://github.com/XxChang/book))
 
+* [Russian](https://r007.github.io/EmbeddedRust-Rus/embedded-book/)
+  ([repository](https://github.com/r007/EmbeddedRust-Rus/tree/main/embedded-book))
+
 ## How to Use This Book
 
 This book generally assumes that you’re reading it front-to-back. Later
