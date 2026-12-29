@@ -86,23 +86,26 @@ download" button and then click "Download ZIP".
 Then fill in the placeholders in the `Cargo.toml` file as done in the second
 part of the "Using `git`" version.
 
+### Complete for any of the above
+
+Follow the local `README.md` instructions, in short adjust the
+compilation target and add and import the `lm3s6965` HAL.
+
 ## Program Overview
 
-For convenience here are the most important parts of the source code in `src/main.rs`:
+For convenience here are the most important parts of the source code in `src/bin/hello.rs`:
 
 ```rust,ignore
-#![no_std]
 #![no_main]
+#![no_std]
 
-use panic_halt as _;
+use app as _; // global logger + panicking-behavior + memory layout
 
-use cortex_m_rt::entry;
-
-#[entry]
+#[cortex_m_rt::entry]
 fn main() -> ! {
-    loop {
-        // your code goes here
-    }
+    defmt::println!("Hello, world!");
+
+    app::exit()
 }
 ```
 
@@ -117,21 +120,23 @@ interface that most Rust programs use. The main (no pun intended) reason to go
 with `no_main` is that using the `main` interface in `no_std` context requires
 nightly.
 
-`use panic_halt as _;`. This crate provides a `panic_handler` that defines
+`use app as _;`. This library crate provides a `panic_handler` that defines
 the panicking behavior of the program. We will cover this in more detail in the
 [Panicking](panicking.md) chapter of the book.
 
-[`#[entry]`][entry] is an attribute provided by the [`cortex-m-rt`] crate that's used
-to mark the entry point of the program. As we are not using the standard `main`
-interface we need another way to indicate the entry point of the program and
-that'd be `#[entry]`.
+[`#[cortex_m_rt::entry]`][entry] is an attribute provided by the
+[`cortex-m-rt`] crate that's used to mark the entry point of the
+program. As we are not using the standard `main` interface we need
+another way to indicate the entry point of the program.
 
 [entry]: https://docs.rs/cortex-m-rt-macros/latest/cortex_m_rt_macros/attr.entry.html
 [`cortex-m-rt`]: https://crates.io/crates/cortex-m-rt
 
-`fn main() -> !`. Our program will be the *only* process running on the target
-hardware so we don't want it to end! We use a [divergent function](https://doc.rust-lang.org/rust-by-example/fn/diverging.html) (the `-> !`
-bit in the function signature) to ensure at compile time that'll be the case.
+`fn main() -> !`. Our program will be the *only* process running on
+the target hardware so we don't want it to end! We use a [divergent
+function](https://doc.rust-lang.org/rust-by-example/fn/diverging.html)
+(the `-> !`  bit in the function signature) to ensure at compile time
+that'll be the case.
 
 ## Cross compiling
 
@@ -207,25 +212,25 @@ rustup target add thumbv7m-none-eabi
  your `.cargo/config.toml` file, the two commands below do the same:
 
 ```console
-cargo build --target thumbv7m-none-eabi
-cargo build
+cargo build --target thumbv7m-none-eabi --bin hello
+cargo build --bin hello
 ```
 
 ## Inspecting
 
-Now we have a non-native ELF binary in `target/thumbv7m-none-eabi/debug/app`. We
+Now we have a non-native ELF binary in `target/thumbv7m-none-eabi/debug/hello`. We
 can inspect it using `cargo-binutils`.
 
 With `cargo-readobj` we can print the ELF headers to confirm that this is an ARM
 binary.
 
 ``` console
-cargo readobj --bin app -- --file-headers
+cargo readobj --bin hello -- --file-headers
 ```
 
 Note that:
-* `--bin app` is sugar for inspect the binary at `target/$TRIPLE/debug/app`
-* `--bin app` will also (re)compile the binary, if necessary
+* `--bin hello` is sugar for inspect the binary at `target/$TRIPLE/debug/app`
+* `--bin hello` will also (re)compile the binary, if necessary
 
 
 ``` text
@@ -255,7 +260,7 @@ ELF Header:
 
 
 ```console
-cargo size --bin app --release -- -A
+cargo size --bin hello --release -- -A
 ```
 we use `--release` to inspect the optimized version
 
@@ -302,7 +307,7 @@ is.
 `cargo-objdump` can be used to disassemble the binary.
 
 ```console
-cargo objdump --bin app --release -- --disassemble --no-show-raw-insn --print-imm-hex
+cargo objdump --bin hello --release -- --disassemble --no-show-raw-insn --print-imm-hex
 ```
 
 > **NOTE** if the above command complains about `Unknown command line argument` see
