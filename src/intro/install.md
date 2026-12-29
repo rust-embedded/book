@@ -14,47 +14,18 @@ $ rustc -V
 rustc 1.31.1 (b6c32da9b 2018-12-18)
 ```
 
-For bandwidth and disk usage concerns the default installation only supports
-native compilation. To add cross compilation support for the ARM Cortex-M
-architectures choose one of the following compilation targets. For the STM32F3DISCOVERY
-board used for the examples in this book, use the `thumbv7em-none-eabihf` target.
-[Find the best Cortex-M for you.](https://developer.arm.com/ip-products/processors/cortex-m#c-7d3b69ce-5b17-4c9e-8f06-59b605713133) 
+By default, `rustup` installs support for the host platform. To cross-compile
+for the STM32F3DISCOVERY board used in this book, add the following target:
 
-Cortex-M0, M0+, and M1 (ARMv6-M architecture):
-``` console
-rustup target add thumbv6m-none-eabi
-```
-
-Cortex-M3 (ARMv7-M architecture):
-``` console
-rustup target add thumbv7m-none-eabi
-```
-
-Cortex-M4 and M7 without hardware floating point (ARMv7E-M architecture):
-``` console
-rustup target add thumbv7em-none-eabi
-```
-
-Cortex-M4F and M7F with hardware floating point (ARMv7E-M architecture):
-``` console
+```console
 rustup target add thumbv7em-none-eabihf
 ```
 
-Cortex-M23 (ARMv8-M architecture):
-``` console
-rustup target add thumbv8m.base-none-eabi
-```
+For a different Cortex-M board, see the [Arm bare-metal targets] in the
+rustc book. Choose the target that matches your processor and floating-point
+ABI, then use its name in the command above.
 
-Cortex-M33 and M35P (ARMv8-M architecture):
-``` console
-rustup target add thumbv8m.main-none-eabi
-```
-
-Cortex-M33F and M35PF with hardware floating point (ARMv8-M architecture):
-``` console
-rustup target add thumbv8m.main-none-eabihf
-```
-
+[Arm bare-metal targets]: https://doc.rust-lang.org/rustc/platform-support/arm-none-eabi.html
 
 ### `cargo-binutils`
 
